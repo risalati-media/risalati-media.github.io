@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kalkulator Haid dan Nifas: tahu mana haid, mana istihadhah</title>
+<meta name="description" content="Masukkan tanggal darahmu, lihat mana haid dan mana istihadhah, kapan wajib mandi, dan shalat mana yang harus diqadha. Madzhab Syafi'i.">
+<meta property="og:title" content="Darah keluar 20 hari. Shalat mana yang harus diqadha?">
+<meta property="og:description" content="Kalkulator Haid dan Nifas menghitungnya sesuai madzhab Syafi'i, lengkap dengan alasannya.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://risalati-media.github.io/">
+<meta property="og:image" content="https://risalati-media.github.io/aset/hukum.png">
+<meta name="theme-color" content="#fdf7f8">
+<link rel="icon" href="aset/ikon-192.png">
+<style>
+@font-face { font-family: Poppins; font-weight: 400; font-display: swap; src: url(aset/poppins-latin-400-normal.woff2) format('woff2'); }
+@font-face { font-family: Poppins; font-weight: 600; font-display: swap; src: url(aset/poppins-latin-600-normal.woff2) format('woff2'); }
+@font-face { font-family: Poppins; font-weight: 700; font-display: swap; src: url(aset/poppins-latin-700-normal.woff2) format('woff2'); }
+:root { --latar: #fdf7f8; --kartu: #fff; --garis: #f0dde2; --teks: #2b1c22; --teks2: #66525a; --anggur: #6b2444; --haid: #a8324c; --istih: #8a5a0c; --muda: #f8e9ed; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--latar); color: var(--teks); font: 400 1rem/1.65 Poppins, system-ui, sans-serif; }
+.lebar { max-width: 1040px; margin: 0 auto; padding-left: 20px; padding-right: 20px; }
+h1, h2, h3 { color: var(--anggur); line-height: 1.25; margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(1.9rem, 6.4vw, 3rem); font-weight: 700; letter-spacing: -.02em; }
+h2 { font-size: clamp(1.45rem, 4.4vw, 2rem); font-weight: 700; letter-spacing: -.01em; }
+h3 { font-size: 1.1rem; font-weight: 600; }
+p { margin: 0; }
+img { max-width: 100%; height: auto; display: block; }
+a { color: var(--haid); }
+header { display: flex; align-items: center; gap: 10px; padding-top: 18px; padding-bottom: 18px; font-weight: 600; color: var(--anggur); }
+header img { width: 36px; height: 36px; border-radius: 9px; }
+header a { margin-left: auto; text-decoration: none; padding: 10px 4px; }
+section { padding: 44px 0; }
+.redup { color: var(--teks2); }
+.btn { display: flex; align-items: center; justify-content: center; min-height: 52px; padding: 12px 22px; border-radius: 14px; font-weight: 600; text-align: center; text-decoration: none; border: 1.5px solid var(--haid); color: var(--haid); background: transparent; }
+.btn.utama { background: var(--haid); color: #fff; }
+.btn:hover { filter: brightness(.95); }
+:focus-visible { outline: 3px solid #2f6bd6; outline-offset: 3px; }
+.tombol { display: grid; gap: 10px; margin-top: 24px; }
+.pembuka { display: grid; gap: 32px; padding-top: 16px; }
+.pembuka .isi > p { margin-top: 16px; font-size: 1.06rem; }
+.potret { border: 1px solid var(--garis); border-radius: 22px; overflow: hidden; background: var(--kartu); }
+figure { margin: 0; }
+figcaption { font-size: .875rem; color: var(--teks2); margin-top: 10px; }
+.dua { display: grid; gap: 44px; }
+.langkah { display: grid; gap: 40px; margin-top: 28px; }
+.langkah > div { display: grid; gap: 14px; align-items: center; }
+.langkah h3 + p { margin-top: 6px; }
+.pita { background: var(--muda); }
+.daftar { margin: 20px 0 0; padding: 0; list-style: none; display: grid; gap: 14px; }
+.daftar li { padding-left: 22px; position: relative; }
+.daftar li::before { content: ''; position: absolute; left: 0; top: .5em; width: 9px; height: 12px; background: var(--haid); border-radius: 60% 0 60% 60%; transform: rotate(-45deg); }
+.harga { display: grid; gap: 16px; margin-top: 24px; }
+.paket { background: var(--kartu); border: 1px solid var(--garis); border-radius: 22px; padding: 24px; display: flex; flex-direction: column; }
+.paket.pilihan { border: 2px solid var(--haid); }
+.paket .angka { font-size: 2rem; font-weight: 700; color: var(--teks); margin: 8px 0 4px; font-variant-numeric: tabular-nums; }
+.paket p { color: var(--teks2); } .paket p + p { margin-top: 8px; }
+.paket .btn { margin-top: 20px; }
+@media (min-width: 720px) { .paket .btn { margin-top: auto; } .paket p:last-of-type { margin-bottom: 20px; } }
+ol.cara { margin: 18px 0 0; padding-left: 1.3em; display: grid; gap: 8px; }
+ol.cara li::marker { font-weight: 600; color: var(--haid); }
+details { border-bottom: 1px solid var(--garis); }
+summary { cursor: pointer; padding: 16px 0; font-weight: 600; color: var(--anggur); }
+details p { padding-bottom: 18px; color: var(--teks2); max-width: 68ch; }
+footer { padding: 32px 0 48px; font-size: .9rem; color: var(--teks2); }
+footer p + p { margin-top: 10px; }
+@media (min-width: 720px) {
+  section { padding: 68px 0; }
+  .pembuka { grid-template-columns: 1.05fr 1fr; align-items: center; gap: 48px; }
+  .tombol { grid-template-columns: auto auto; justify-content: start; }
+  .langkah { gap: 56px; }
+  .langkah > div { grid-template-columns: 1fr 1.15fr; gap: 48px; }
+  .harga { grid-template-columns: 1fr 1fr; }
+  .dua { grid-template-columns: 1fr 1fr; gap: 48px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+
+<header class="lebar">
+  <img src="aset/ikon-192.png" alt="" width="36" height="36">
+  <span>Kalkulator Haid dan Nifas</span>
+  <a href="#harga">Harga</a>
+</header>
+
+<main>
+<section class="lebar pembuka">
+  <div class="isi">
+    <h1>Darah keluar 20&nbsp;hari. Shalat mana yang harus diqadha?</h1>
+    <p>Masukkan tanggal darahmu dan kebiasaan haidmu. Aplikasi ini menunjukkan mana haid, mana istihadhah, kapan wajib mandi, dan shalat hari apa saja yang perlu diganti. Semuanya menurut madzhab Syafi'i.</p>
+    <div class="tombol">
+      <a class="btn utama" href="#harga">Lihat harga Premium</a>
+      <a class="btn" href="#unduh">Unduh aplikasinya, gratis</a>
+    </div>
+  </div>
+  <figure>
+    <img class="potret" src="aset/hukum.png" width="932" height="800" alt="Hasil aplikasi: hari 1 sampai 7 haid, hari 8 sampai 20 istihadhah, lengkap dengan tanggal dan jamnya.">
+    <figcaption>Hasil dari aplikasi untuk darah satu warna selama 20 hari, dengan kebiasaan haid 7 hari dan suci 23 hari.</figcaption>
+  </figure>
+</section>
+
+<section class="pita">
+  <div class="lebar">
+    <h2>Yang kamu lihat dari satu kali hitung</h2>
+    <div class="langkah">
+      <div>
+        <div><h3>Shalat yang harus diqadha, dengan tanggalnya</h3><p class="redup">Pada contoh ini ada 8 hari yang ternyata bukan haid. Shalat yang ditinggalkan di hari-hari itu wajib diganti.</p></div>
+        <img class="potret" loading="lazy" src="aset/mandi.png" width="932" height="808" alt="Kartu Mandi Wajib dan Qadha Shalat: mandi wajib 25 November pukul 08.00, qadha shalat 17 sampai 25 November.">
+      </div>
+      <div>
+        <div><h3>Kalender hari demi hari</h3><p class="redup">Merah untuk haid, kuning untuk istihadhah, dan garis biru untuk waktu wajib mandi.</p></div>
+        <img class="potret" loading="lazy" src="aset/kalender.png" width="932" height="778" alt="Kalender 20 hari: tujuh hari pertama berwarna merah, sisanya kuning, garis biru sesudah hari ke-15.">
+      </div>
+      <div>
+        <div><h3>Alasannya, bukan hanya jawabannya</h3><p class="redup">Setiap hasil dijelaskan langkah demi langkah, jadi bisa kamu pelajari atau kamu tanyakan lagi kepada guru.</p></div>
+        <img class="potret" loading="lazy" src="aset/kenapa.png" width="932" height="536" alt="Kartu Kenapa hasilnya begini, berisi empat langkah alasan hukum.">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="lebar dua">
+  <div>
+    <h2>Cocok kalau kamu</h2>
+    <ul class="daftar">
+      <li>haidnya sering lewat dari biasanya, atau putus lalu keluar lagi</li>
+      <li>baru melahirkan dan ingin tahu batas nifas serta haid sesudahnya</li>
+      <li>masih punya qadha puasa Ramadhan dan bingung jumlah harinya</li>
+      <li>mengajar fikih wanita dan butuh contoh hitungan yang cepat</li>
+    </ul>
+  </div>
+  <div>
+    <h2>Disusun oleh penulis bukunya</h2>
+    <p style="margin-top:20px">Aplikasi ini mendampingi buku <i>Risalati fil Haidh wan Nifas</i> karya Abdul Basith. Hitungannya mengikuti kaidah di buku itu.</p>
+    <p style="margin-top:12px">Catatanmu disimpan di HP-mu sendiri. Sesudah Premium aktif, aplikasi bisa dipakai tanpa internet.</p>
+  </div>
+</section>
+
+<!-- TESTIMONI: tambahkan di sini hanya testimoni asli yang sudah diizinkan pembelinya. -->
+
+<section class="pita" id="harga">
+  <div class="lebar">
+    <h2>Sekali bayar, tanpa langganan</h2>
+    <div class="harga">
+      <div class="paket pilihan">
+        <h3>Buku Risalati + Premium</h3>
+        <div class="angka">Rp99.000</div>
+        <p>Lebih hemat Rp10.000 daripada membeli terpisah. Belum termasuk ongkir.</p>
+        <p>Kode Premium dikirim lewat WhatsApp setelah pembayaran dicek, tanpa menunggu bukunya sampai.</p>
+        <a class="btn utama" href="https://forms.gle/ixKz4Qhnyr1y1g6KA">Pesan buku + Premium</a>
+      </div>
+      <div class="paket">
+        <h3>Premium saja</h3>
+        <div class="angka">Rp69.000</div>
+        <p>Semua fitur aplikasi, tanpa buku.</p>
+        <p>Satu kode untuk satu HP, dan bisa dipindah saat ganti HP.</p>
+        <a class="btn" href="https://forms.gle/jfBkrofKhmHKdW4j8">Pesan kode Premium</a>
+      </div>
+    </div>
+    <h3 style="margin-top:36px">Cara memesan</h3>
+    <ol class="cara">
+      <li>Isi formulir. Belum perlu membayar.</li>
+      <li>Kami kirim total dan cara bayar lewat WhatsApp.</li>
+      <li>Kirim foto bukti transfer di chat itu.</li>
+      <li>Kode dan cara memakainya kami kirim di WhatsApp.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="lebar" id="unduh">
+  <h2>Unduh dulu, gratis</h2>
+  <p class="redup" style="margin-top:12px;max-width:62ch">Tanpa Premium, kamu bisa mencatat darah di kalender serta mengisi status dan kebiasaan haidmu. Catatan itu tetap ada saat nanti Premium diaktifkan.</p>
+  <div class="tombol">
+    <a class="btn utama" id="apk" href="https://github.com/risalati-media/kalkulator-haid-nifas/releases/latest">Unduh untuk Android</a>
+    <a class="btn" href="https://risalati-media.github.io/kalkulator-haid-nifas/">Buka di iPhone (Safari)</a>
+  </div>
+  <div style="margin-top:32px">
+    <details><summary>Kenapa HP-ku memberi peringatan saat memasang?</summary><p>Aplikasi ini belum ada di Play Store, jadi Android menanyakan izin dulu. Buka file yang terunduh, pilih Setelan, nyalakan "Izinkan dari sumber ini", lalu kembali dan ketuk Pasang. Unduh hanya dari halaman ini atau dari halaman GitHub Risalati Media.</p></details>
+    <details><summary>Bagaimana memasangnya di iPhone?</summary><p>Buka tautannya di Safari, ketuk tombol Bagikan, lalu pilih "Tambahkan ke Layar Utama". Sesudah itu selalu buka dari ikonnya, termasuk saat mengaktifkan Premium.</p></details>
+    <details><summary>Kalau ganti HP, apakah harus beli lagi?</summary><p>Tidak. Premium bisa dipindah sendiri dari aplikasinya, sekali dalam 30 hari. Kalau HP lama hilang atau rusak, hubungi kami lewat WhatsApp tempat kamu menerima kode.</p></details>
+    <details><summary>Apakah hasilnya bisa menggantikan bertanya kepada guru?</summary><p>Tidak. Ini alat bantu belajar dan menghitung. Untuk kasus yang meragukan, kirim hasilnya ke ustadz atau ustadzah lewat tombol bagikan di aplikasi.</p></details>
+  </div>
+</section>
+</main>
+
+<footer class="lebar">
+  <p>Risalati Media · <a href="https://www.instagram.com/bsth_fz/">Instagram @bsth_fz</a></p>
+  <p>Hitungan menurut madzhab Syafi'i. Untuk kasus yang meragukan, tanyakan kepada ustadz, ustadzah, atau gurumu.</p>
+</footer>
+
+<script>
+// Tombol Android langsung mengunduh APK terbaru. Bila gagal, tautannya tetap ke halaman rilis.
+fetch('https://api.github.com/repos/risalati-media/kalkulator-haid-nifas/releases/latest')
+  .then(function (r) { return r.ok ? r.json() : null; })
+  .then(function (d) {
+    var f = d && (d.assets || []).filter(function (a) { return /\.apk$/.test(a.name); })[0];
+    if (f) document.getElementById('apk').href = f.browser_download_url;
+  })
+  .catch(function () {});
+</script>
+</body>
+</html>
