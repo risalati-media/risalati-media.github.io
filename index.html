@@ -4,202 +4,584 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kalkulator Haid dan Nifas: tahu mana haid, mana istihadhah</title>
-<meta name="description" content="Masukkan tanggal darahmu, lihat mana haid dan mana istihadhah, kapan wajib mandi, dan shalat mana yang harus diqadha. Madzhab Syafi'i.">
+<meta name="description" content="Masukkan tanggal darahmu, lihat mana haid dan mana istihadhah, kapan wajib mandi, dan shalat mana yang harus diqadha. Madzhab Syafi'i, lengkap dengan alasan dan rujukannya.">
 <meta property="og:title" content="Darah keluar 20 hari. Shalat mana yang harus diqadha?">
-<meta property="og:description" content="Kalkulator Haid dan Nifas menghitungnya sesuai madzhab Syafi'i, lengkap dengan alasannya.">
+<meta property="og:description" content="Kalkulator Haid dan Nifas menghitungnya sesuai madzhab Syafi'i, lengkap dengan alasan dan rujukan kitabnya.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://risalati-media.github.io/">
 <meta property="og:image" content="https://risalati-media.github.io/aset/hukum.png">
-<meta name="theme-color" content="#fdf7f8">
+<meta name="theme-color" content="#fbf5f1">
 <link rel="icon" href="aset/ikon-192.png">
+<link rel="preload" href="aset/poppins-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<!-- Ditata ulang 21 Des 2026 (permintaan penulis): harga tidak tampil di awal; alur cerita masalah → cara kerja → bukti
+     → rujukan → yang didapat → harga → pesan. Harga tertulis di atribut data-harga dan HARUS sama dengan [vars] di
+     "Server Aktivasi\wrangler.toml" (dijaga tes npm run uji). Pesanan dikirim ke server itu. -->
 <style>
 @font-face { font-family: Poppins; font-weight: 400; font-display: swap; src: url(aset/poppins-latin-400-normal.woff2) format('woff2'); }
 @font-face { font-family: Poppins; font-weight: 600; font-display: swap; src: url(aset/poppins-latin-600-normal.woff2) format('woff2'); }
 @font-face { font-family: Poppins; font-weight: 700; font-display: swap; src: url(aset/poppins-latin-700-normal.woff2) format('woff2'); }
-:root { --latar: #fdf7f8; --kartu: #fff; --garis: #f0dde2; --teks: #2b1c22; --teks2: #66525a; --anggur: #6b2444; --haid: #a8324c; --istih: #8a5a0c; --muda: #f8e9ed; }
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
-body { margin: 0; background: var(--latar); color: var(--teks); font: 400 1rem/1.65 Poppins, system-ui, sans-serif; }
-.lebar { max-width: 1040px; margin: 0 auto; padding-left: 20px; padding-right: 20px; }
-h1, h2, h3 { color: var(--anggur); line-height: 1.25; margin: 0; text-wrap: balance; }
-h1 { font-size: clamp(1.9rem, 6.4vw, 3rem); font-weight: 700; letter-spacing: -.02em; }
-h2 { font-size: clamp(1.45rem, 4.4vw, 2rem); font-weight: 700; letter-spacing: -.01em; }
-h3 { font-size: 1.1rem; font-weight: 600; }
-p { margin: 0; }
+:root {
+  color-scheme: light;
+  --krem: #fbf5f1; --krem2: #f6ebe6; --putih: #fff;
+  --anggur: #47142e; --anggur2: #5d1f3e; --haid: #b5405a; --haid-tua: #9c3049; --mawar: #f4d9e0;
+  --emas: #d19a2a; --emas-teks: #7a5108; --biru: #2f6bd6; --hijau: #1f6b47;
+  --teks: #2b1820; --teks2: #6b5560; --garis: #ead8dd;
+  --serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif;
+  --bayang: 0 30px 70px -34px rgba(71, 20, 46, .38);
+}
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 76px; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--krem); color: var(--teks); font: 400 1rem/1.7 Poppins, system-ui, sans-serif; overflow-x: clip; }
+.lebar { max-width: 1120px; margin: 0 auto; padding-left: max(20px, 4.5vw); padding-right: max(20px, 4.5vw); }
+h1, h2, h3, p, figure, blockquote { margin: 0; }
+h1, h2 { font-family: var(--serif); font-weight: 700; line-height: 1.1; letter-spacing: -.015em; text-wrap: balance; color: var(--anggur); }
+h1 { font-size: clamp(2.3rem, 6vw, 4rem); }
+h2 { font-size: clamp(1.9rem, 4.2vw, 2.9rem); }
+h1 em, h2 em { font-style: italic; color: var(--haid); }
+h3 { font-size: 1.12rem; font-weight: 600; line-height: 1.4; color: var(--anggur); }
 img { max-width: 100%; height: auto; display: block; }
 a { color: var(--haid); }
-header { display: flex; align-items: center; gap: 10px; padding-top: 18px; padding-bottom: 18px; font-weight: 600; color: var(--anggur); }
-header img { width: 36px; height: 36px; border-radius: 9px; }
-header a { margin-left: auto; text-decoration: none; padding: 10px 4px; }
-section { padding: 44px 0; }
+button, input, textarea { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--biru); outline-offset: 3px; }
+[hidden] { display: none !important; }
 .redup { color: var(--teks2); }
-.btn { display: flex; align-items: center; justify-content: center; min-height: 52px; padding: 12px 22px; border-radius: 14px; font-weight: 600; text-align: center; text-decoration: none; border: 1.5px solid var(--haid); color: var(--haid); background: transparent; }
-.btn.utama { background: var(--haid); color: #fff; }
-.btn:hover { filter: brightness(.95); }
-:focus-visible { outline: 3px solid #2f6bd6; outline-offset: 3px; }
-.tombol { display: grid; gap: 10px; margin-top: 24px; }
-.pembuka { display: grid; gap: 32px; padding-top: 16px; }
-.pembuka .isi > p { margin-top: 16px; font-size: 1.06rem; }
-.potret { border: 1px solid var(--garis); border-radius: 22px; overflow: hidden; background: var(--kartu); }
-figure { margin: 0; }
-figcaption { font-size: .875rem; color: var(--teks2); margin-top: 10px; }
-.dua { display: grid; gap: 44px; }
-.langkah { display: grid; gap: 40px; margin-top: 28px; }
-.langkah > div { display: grid; gap: 14px; align-items: center; }
-.langkah h3 + p { margin-top: 6px; }
-.pita { background: var(--muda); }
-.daftar { margin: 20px 0 0; padding: 0; list-style: none; display: grid; gap: 14px; }
-.daftar li { padding-left: 22px; position: relative; }
-.daftar li::before { content: ''; position: absolute; left: 0; top: .5em; width: 9px; height: 12px; background: var(--haid); border-radius: 60% 0 60% 60%; transform: rotate(-45deg); }
-.harga { display: grid; gap: 16px; margin-top: 24px; }
-.paket { background: var(--kartu); border: 1px solid var(--garis); border-radius: 22px; padding: 24px; display: flex; flex-direction: column; }
-.paket.pilihan { border: 2px solid var(--haid); }
-.paket .angka { font-size: 2rem; font-weight: 700; color: var(--teks); margin: 8px 0 4px; font-variant-numeric: tabular-nums; }
-.paket p { color: var(--teks2); } .paket p + p { margin-top: 8px; }
-.paket .btn { margin-top: 20px; }
-@media (min-width: 720px) { .paket .btn { margin-top: auto; } .paket p:last-of-type { margin-bottom: 20px; } }
-ol.cara { margin: 18px 0 0; padding-left: 1.3em; display: grid; gap: 8px; }
-ol.cara li::marker { font-weight: 600; color: var(--haid); }
-details { border-bottom: 1px solid var(--garis); }
-summary { cursor: pointer; padding: 16px 0; font-weight: 600; color: var(--anggur); }
-details p { padding-bottom: 18px; color: var(--teks2); max-width: 68ch; }
-footer { padding: 32px 0 48px; font-size: .9rem; color: var(--teks2); }
-footer p + p { margin-top: 10px; }
-@media (min-width: 720px) {
-  section { padding: 68px 0; }
-  .pembuka { grid-template-columns: 1.05fr 1fr; align-items: center; gap: 48px; }
-  .tombol { grid-template-columns: auto auto; justify-content: start; }
-  .langkah { gap: 56px; }
-  .langkah > div { grid-template-columns: 1fr 1.15fr; gap: 48px; }
-  .harga { grid-template-columns: 1fr 1fr; }
-  .dua { grid-template-columns: 1fr 1fr; gap: 48px; }
+.alis { display: inline-flex; align-items: center; gap: 10px; font-size: .78rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--haid); margin-bottom: 16px; }
+.alis::before { content: ''; width: 26px; height: 1.5px; background: currentColor; }
+.band { padding-top: clamp(64px, 9vw, 120px); padding-bottom: clamp(64px, 9vw, 120px); }
+.kepala-seksi { max-width: 40rem; }
+.kepala-seksi p { margin-top: 16px; color: var(--teks2); font-size: 1.05rem; }
+.tengah { text-align: center; margin-left: auto; margin-right: auto; }
+.tengah .alis { justify-content: center; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 56px; padding: 12px 28px; border-radius: 99px; border: 1.5px solid transparent; font-weight: 600; line-height: 1.3; text-align: center; text-decoration: none; cursor: pointer; background: var(--haid); color: #fff; box-shadow: 0 14px 30px -16px rgba(181, 64, 90, .8); transition: background .15s, transform .15s, box-shadow .15s; }
+.btn:hover { background: var(--haid-tua); }
+.btn:active { transform: translateY(1px); }
+.btn.garis { background: transparent; border-color: rgba(71, 20, 46, .25); color: var(--anggur); box-shadow: none; }
+.btn.garis:hover { background: rgba(71, 20, 46, .05); }
+.btn:disabled { opacity: .6; cursor: default; }
+.btn .panah { transition: transform .15s; }
+.btn:hover .panah { transform: translateX(3px); }
+
+/* kepala */
+header { position: sticky; top: 0; z-index: 5; background: rgba(251, 245, 241, .86); backdrop-filter: saturate(1.4) blur(14px); -webkit-backdrop-filter: saturate(1.4) blur(14px); border-bottom: 1px solid rgba(71, 20, 46, .07); }
+header .lebar { display: flex; align-items: center; gap: 10px; min-height: 66px; font-weight: 600; line-height: 1.2; color: var(--anggur); }
+header img { width: 34px; height: 34px; border-radius: 10px; }
+header nav { margin-left: auto; display: flex; align-items: center; gap: 26px; font-size: .95rem; }
+header nav a { color: var(--teks2); text-decoration: none; padding: 10px 0; white-space: nowrap; }
+header nav a:hover { color: var(--anggur); }
+header nav a:last-child { display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: 99px; background: var(--anggur); color: #fff; }
+@media (max-width: 760px) { header nav a:not(:last-child) { display: none; } header span { font-size: .95rem; } }
+
+/* pembuka */
+.pembuka { position: relative; overflow: hidden; }
+.pembuka::before { content: ''; position: absolute; inset: -30% -20% auto auto; width: 70vw; height: 70vw; max-width: 820px; max-height: 820px; border-radius: 50%; background: radial-gradient(closest-side, rgba(244, 217, 224, .95), rgba(244, 217, 224, 0)); pointer-events: none; }
+.pembuka .lebar { position: relative; display: grid; gap: 48px; padding-top: clamp(36px, 6vw, 88px); padding-bottom: clamp(56px, 8vw, 112px); align-items: center; }
+.pembuka .isi > p { margin-top: 22px; font-size: 1.1rem; color: var(--teks2); max-width: 32em; }
+.tombol { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+.percaya { margin-top: 30px; display: flex; align-items: center; gap: 14px; font-size: .9rem; color: var(--teks2); line-height: 1.5; }
+.percaya img { width: 44px; height: 44px; border-radius: 12px; flex: none; box-shadow: 0 8px 18px -10px rgba(71, 20, 46, .5); }
+.percaya b { color: var(--anggur); font-weight: 600; }
+.coba { background: var(--putih); border-radius: 30px; padding: clamp(18px, 3vw, 30px); box-shadow: var(--bayang); border: 1px solid rgba(71, 20, 46, .06); }
+.coba-atas { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 16px; }
+.coba-atas b { font-weight: 600; color: var(--anggur); }
+.coba-atas span { font-size: .8rem; color: var(--teks2); }
+.hari { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+.hari button { position: relative; aspect-ratio: 1.12; border: 0; border-radius: 12px; padding: 8px 4px; cursor: pointer; display: grid; place-content: center; justify-items: center; line-height: 1.15; color: #fff; background: var(--haid); transition: transform .15s; }
+.hari button.i { background: var(--emas); color: #2e1c00; }
+.hari b { font-size: clamp(1.2rem, 3vw, 1.6rem); font-weight: 700; }
+.hari small { font-size: .75rem; opacity: .9; }
+.hari button[aria-pressed=true] { box-shadow: 0 0 0 3px #fff, 0 0 0 5.5px var(--anggur); z-index: 1; }
+.hari button:active { transform: scale(.96); }
+.hari .mandi::after { content: ''; position: absolute; right: -5px; top: 0; bottom: 0; width: 5px; border-radius: 3px; background: var(--biru); }
+.kunci-warna { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 14px; font-size: .82rem; color: var(--teks2); }
+.kunci-warna span { display: inline-flex; align-items: center; gap: 8px; }
+.kunci-warna span::before { content: ''; width: 12px; height: 12px; border-radius: 4px; background: var(--haid); }
+.kunci-warna .i::before { background: var(--emas); }
+.kunci-warna .m::before { width: 5px; border-radius: 3px; background: var(--biru); }
+.baca { margin-top: 16px; min-height: 6.4em; padding: 16px 18px; border-radius: 18px; background: var(--krem); font-size: .95rem; color: var(--teks2); }
+.baca strong { display: block; color: var(--anggur); font-size: 1.08rem; font-weight: 600; line-height: 1.35; margin-bottom: 4px; }
+figcaption { font-size: .82rem; color: var(--teks2); margin-top: 12px; }
+
+/* pertanyaan */
+.tanya-tanya { background: var(--putih); }
+.kutip { list-style: none; margin: clamp(32px, 5vw, 56px) 0 0; padding: 0; display: grid; gap: 16px; }
+.kutip li { padding: 26px 26px 24px; border-radius: 24px; background: var(--krem); border: 1px solid var(--garis); }
+.kutip blockquote { font-family: var(--serif); font-size: 1.28rem; line-height: 1.35; color: var(--anggur); }
+.kutip blockquote::before { content: '“'; display: block; font-size: 2.6rem; line-height: .7; color: var(--haid); margin-bottom: 6px; }
+.kutip p { margin-top: 12px; font-size: .9rem; color: var(--teks2); }
+.jembatan { margin-top: clamp(36px, 5vw, 56px); font-size: clamp(1.15rem, 2.4vw, 1.4rem); line-height: 1.5; color: var(--anggur); max-width: 34em; }
+.jembatan b { color: var(--haid); font-weight: 600; }
+
+/* cara kerja */
+.langkah { list-style: none; counter-reset: n; margin: clamp(32px, 5vw, 56px) 0 0; padding: 0; display: grid; gap: 14px; }
+.langkah li { counter-increment: n; position: relative; padding: 28px 26px 26px; border-radius: 24px; background: var(--putih); box-shadow: 0 18px 40px -30px rgba(71, 20, 46, .35); }
+.langkah li::before { content: '0' counter(n); display: block; font-family: var(--serif); font-size: 2.4rem; line-height: 1; font-weight: 700; color: var(--mawar); margin-bottom: 14px; }
+.langkah p { margin-top: 6px; color: var(--teks2); font-size: .95rem; }
+
+/* bukti hasil */
+.hasil { display: grid; gap: clamp(56px, 8vw, 96px); margin-top: clamp(40px, 6vw, 72px); }
+.hasil > div { display: grid; gap: 26px; align-items: center; }
+.hasil p { margin-top: 10px; color: var(--teks2); max-width: 30em; }
+.hasil .nomor { font-size: .78rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--haid); }
+.hasil h3 { font-family: var(--serif); font-size: clamp(1.45rem, 3vw, 1.9rem); font-weight: 700; line-height: 1.2; margin-top: 8px; }
+.layar { background: linear-gradient(160deg, var(--mawar), var(--krem2)); border-radius: 32px; padding: clamp(16px, 3.4vw, 40px); }
+.layar picture { display: block; }
+.layar img { border-radius: 20px; background: #fff; box-shadow: var(--bayang); }
+
+/* kitab */
+.kitab { background: var(--anggur); color: #ecd3dc; position: relative; overflow: hidden; }
+.kitab::after { content: ''; position: absolute; right: -180px; bottom: -220px; width: 520px; height: 520px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .08); box-shadow: 0 0 0 60px rgba(255, 255, 255, .02), 0 0 0 120px rgba(255, 255, 255, .015); pointer-events: none; }
+.kitab h2 { color: #fff; }
+.kitab h2 em { color: #f2b8c6; }
+.kitab .alis { color: #f2b8c6; }
+.kitab .lebar { position: relative; z-index: 1; display: grid; gap: 40px; }
+.kitab p { margin-top: 18px; max-width: 32em; }
+.kitab p b { color: #fff; font-weight: 600; }
+.kitab ul { list-style: none; margin: 0; padding: 0; color: #fff; font-family: var(--serif); font-size: clamp(1.45rem, 3.4vw, 2.2rem); line-height: 1.25; }
+.kitab li { padding: 16px 0; border-bottom: 1px solid rgba(255, 255, 255, .16); display: flex; align-items: baseline; gap: 16px; }
+.kitab li small { font-family: Poppins, system-ui, sans-serif; font-size: .8rem; color: #d7aebd; letter-spacing: .04em; }
+.kitab .pengingat { font-size: .9rem; color: #d7aebd; }
+
+/* yang didapat */
+.fitur { list-style: none; margin: clamp(36px, 5vw, 56px) 0 0; padding: 0; display: grid; gap: 14px; }
+.fitur li { display: grid; grid-template-columns: 46px 1fr; gap: 4px 16px; padding: 22px; border-radius: 22px; background: var(--putih); border: 1px solid var(--garis); }
+.fitur .ik { grid-row: span 2; width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; background: var(--krem); color: var(--haid); }
+.fitur .ik svg { width: 24px; height: 24px; }
+.fitur p { color: var(--teks2); font-size: .92rem; }
+
+/* harga */
+.harga { background: var(--putih); }
+.kartu-harga { position: relative; max-width: 560px; margin: clamp(36px, 5vw, 56px) auto 0; padding: clamp(28px, 5vw, 48px); border-radius: 34px; background: linear-gradient(170deg, #fff 0%, var(--krem) 100%); border: 1px solid var(--garis); box-shadow: var(--bayang); text-align: center; }
+.kartu-harga .label { display: inline-block; padding: 6px 14px; border-radius: 99px; background: var(--mawar); color: var(--anggur); font-size: .8rem; font-weight: 600; }
+.kartu-harga .nilai { display: block; margin-top: 18px; font-family: var(--serif); font-weight: 700; font-size: clamp(3rem, 11vw, 4.4rem); line-height: 1; color: var(--anggur); font-variant-numeric: lining-nums; }
+.kartu-harga .sekali { display: block; margin-top: 10px; color: var(--teks2); }
+.kartu-harga ul { list-style: none; margin: 28px 0 0; padding: 0; text-align: left; display: grid; gap: 4px; }
+.kartu-harga li { padding: 10px 0 10px 34px; position: relative; border-top: 1px solid var(--garis); }
+.kartu-harga li::before { content: ''; position: absolute; left: 8px; top: 1.05em; width: 7px; height: 13px; border: solid var(--hijau); border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); }
+.kartu-harga .btn { width: 100%; margin-top: 26px; }
+.kartu-harga .kecil { margin-top: 14px; font-size: .85rem; color: var(--teks2); }
+
+/* pesan */
+.pesan { background: var(--krem2); }
+.pesan > .lebar { display: grid; gap: 40px; }
+.kotak { background: #fff; border-radius: 30px; padding: clamp(22px, 4vw, 42px); box-shadow: var(--bayang); }
+fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: 10px; }
+legend, .isian label { font-weight: 600; padding: 0; margin-bottom: 8px; display: block; color: var(--anggur); }
+.pilih { display: grid; grid-template-columns: 24px 1fr auto; gap: 2px 12px; align-items: center; padding: 16px; border: 1.5px solid var(--garis); border-radius: 18px; cursor: pointer; transition: border-color .15s, background .15s; }
+.pilih:has(:checked) { border-color: var(--haid); background: #fff7f9; }
+.pilih:has(:focus-visible) { outline: 3px solid var(--biru); outline-offset: 2px; }
+.pilih input { width: 22px; height: 22px; margin: 0; accent-color: var(--haid); outline: 0; }
+.pilih b { font-weight: 600; line-height: 1.3; }
+.pilih .angka { font-weight: 700; font-size: 1.1rem; font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--anggur); }
+.pilih small { grid-column: 2 / -1; font-size: .85rem; line-height: 1.5; color: var(--teks2); }
+.isian { margin-top: 20px; }
+.isian label span { font-weight: 400; color: var(--teks2); }
+.isian input, .isian textarea { width: 100%; min-height: 52px; padding: 12px 16px; border: 1.5px solid #dcc3cc; border-radius: 14px; background: #fff; transition: border-color .15s; }
+.isian input:focus, .isian textarea:focus { border-color: var(--haid); }
+.isian textarea { min-height: 104px; resize: vertical; display: block; }
+.isian [aria-invalid=true] { border-color: #b3261e; }
+.salah { color: #a3201a; font-size: .9rem; margin-top: 6px; }
+.umpan { position: absolute; left: -9999px; }
+form .btn, #bayar .btn { width: 100%; margin-top: 22px; }
+.catatan { font-size: .85rem; color: var(--teks2); margin-top: 14px; }
+ol.cara { list-style: none; counter-reset: n; margin: 28px 0 0; padding: 0; display: grid; gap: 20px; }
+ol.cara li { counter-increment: n; display: grid; grid-template-columns: 38px 1fr; gap: 14px; }
+ol.cara li::before { content: counter(n); width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; background: var(--anggur); color: #fff; font-weight: 600; }
+ol.cara b { font-weight: 600; color: var(--anggur); display: block; }
+#bayar h3 { font-family: var(--serif); font-size: 1.6rem; }
+.total { margin: 20px 0 0; padding: 20px; border-radius: 20px; background: var(--anggur); color: #fff; display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; justify-content: space-between; }
+.total b { font-size: clamp(1.9rem, 7vw, 2.5rem); line-height: 1.15; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.total b.kode { font-size: clamp(.95rem, 4.3vw, 1.7rem); white-space: nowrap; }
+#bayar h3 + p { margin-top: 6px; }
+.salin { min-height: 44px; padding: 8px 18px; border-radius: 99px; border: 1.5px solid currentColor; background: transparent; font-weight: 600; cursor: pointer; }
+.rek { list-style: none; margin: 8px 0 0; padding: 0; }
+.rek li { display: flex; gap: 12px; align-items: center; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--garis); overflow-wrap: anywhere; }
+.rek .salin { color: var(--haid); flex: none; }
+.tautan { background: none; border: 0; padding: 12px 0; min-height: 44px; color: var(--haid); text-decoration: underline; cursor: pointer; }
+
+/* tanya jawab */
+.unduh > .lebar { display: grid; gap: 40px; }
+details { border-top: 1px solid var(--garis); }
+details:last-child { border-bottom: 1px solid var(--garis); }
+summary { cursor: pointer; padding: 20px 36px 20px 0; font-weight: 600; color: var(--anggur); list-style: none; position: relative; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: '+'; position: absolute; right: 4px; top: 50%; transform: translateY(-50%); font-size: 1.5rem; font-weight: 400; color: var(--haid); transition: transform .2s; }
+details[open] summary::after { transform: translateY(-50%) rotate(45deg); }
+details p { padding-bottom: 22px; color: var(--teks2); }
+
+/* ajakan akhir */
+.akhir { background: var(--anggur); color: #ecd3dc; text-align: center; }
+.akhir h2 { color: #fff; }
+.akhir h2 em { color: #f2b8c6; }
+.akhir p { margin: 18px auto 0; max-width: 32em; }
+.akhir .btn { margin-top: 30px; background: #fff; color: var(--anggur); box-shadow: none; }
+.akhir .btn:hover { background: var(--mawar); }
+footer { background: #3a0f25; color: #d7aebd; padding: 36px 0 48px; font-size: .9rem; }
+footer a { color: #fff; display: inline-block; padding: 11px 0; } footer p + p { margin-top: 8px; }
+
+/* muncul pelan saat digulir (hanya bila JS jalan dan gerak tidak dikurangi) */
+.js .muncul { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s cubic-bezier(.2, .7, .2, 1); }
+.js .muncul.tampak { opacity: 1; transform: none; }
+
+@media (min-width: 700px) {
+  .kutip, .fitur { grid-template-columns: 1fr 1fr; }
+  .langkah { grid-template-columns: repeat(3, 1fr); }
 }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@media (min-width: 900px) {
+  .pembuka .lebar { grid-template-columns: 1.05fr 1fr; gap: 72px; }
+  .hasil > div { grid-template-columns: 1.2fr 1fr; gap: 72px; }
+  .hasil > div:nth-child(even) .layar { order: 2; }
+  .hasil > div:nth-child(even) { grid-template-columns: 1fr 1.2fr; }
+  .kitab .lebar { grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+  .pesan > .lebar { grid-template-columns: 1fr 1.15fr; gap: 72px; align-items: start; }
+  .unduh > .lebar { grid-template-columns: 1fr 1.3fr; gap: 72px; }
+  .fitur { grid-template-columns: repeat(3, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } .js .muncul { opacity: 1; transform: none; } }
 </style>
+<script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
 
-<header class="lebar">
-  <img src="aset/ikon-192.png" alt="" width="36" height="36">
+<header><div class="lebar">
+  <img src="aset/ikon-192.png" alt="" width="34" height="34">
   <span>Kalkulator Haid dan Nifas</span>
-  <a href="#harga">Harga</a>
-</header>
+  <nav aria-label="Menu"><a href="#cara">Cara kerja</a><a href="#rujukan">Rujukan</a><a href="#tanya">Tanya jawab</a><a href="#harga">Dapatkan</a></nav>
+</div></header>
 
 <main>
-<section class="lebar pembuka">
+<section class="pembuka"><div class="lebar">
   <div class="isi">
-    <h1>Darah keluar 20&nbsp;hari. Shalat mana yang harus diqadha?</h1>
-    <p>Masukkan tanggal darahmu dan kebiasaan haidmu. Aplikasi ini menunjukkan mana haid, mana istihadhah, kapan wajib mandi, dan shalat hari apa saja yang perlu diganti. Semuanya menurut madzhab Syafi'i.</p>
+    <p class="alis">Madzhab Syafi'i</p>
+    <h1>Darah keluar 20&nbsp;hari. <em>Shalat mana yang harus diqadha?</em></h1>
+    <p>Masukkan tanggal darahmu dan kebiasaan haidmu. Aplikasi ini memilah mana haid, mana istihadhah, kapan wajib mandi, dan shalat hari apa yang perlu diganti. Semuanya lengkap dengan alasan dan rujukan kitabnya.</p>
     <div class="tombol">
-      <a class="btn utama" href="#harga">Lihat harga Premium</a>
-      <a class="btn" href="#unduh">Unduh aplikasinya, gratis</a>
+      <a class="btn" href="#harga">Dapatkan aplikasinya <span class="panah" aria-hidden="true">→</span></a>
+      <a class="btn garis" href="#cara">Lihat cara kerjanya</a>
     </div>
+    <p class="percaya"><img src="aset/ikon-192.png" alt="" width="44" height="44"><span>Disusun oleh penulis buku <b>Risalati fil Haidh wan Nifas</b>, merujuk al-Majmu', Raudhah, dan Tuhfah.</span></p>
   </div>
-  <figure>
-    <img class="potret" src="aset/hukum.png" width="932" height="800" alt="Hasil aplikasi: hari 1 sampai 7 haid, hari 8 sampai 20 istihadhah, lengkap dengan tanggal dan jamnya.">
-    <figcaption>Hasil dari aplikasi untuk darah satu warna selama 20 hari, dengan kebiasaan haid 7 hari dan suci 23 hari.</figcaption>
+  <figure class="coba">
+    <div class="coba-atas"><b>Coba ketuk harinya</b><span>Contoh: darah 20 hari</span></div>
+    <div class="hari" id="hari" role="group" aria-label="Contoh 20 hari darah. Ketuk satu hari untuk melihat hukumnya."></div>
+    <p class="kunci-warna" aria-hidden="true"><span class="h">Haid</span><span class="i">Istihadhah</span><span class="m">Wajib mandi</span></p>
+    <p class="baca" id="baca" aria-live="polite"><strong>Hari 8: istihadhah</strong>Bukan haid. Shalat yang terlanjur ditinggalkan wajib diqadha.</p>
+    <figcaption>Darah satu warna selama 20 hari, dengan kebiasaan haid 7 hari dan suci 23 hari.</figcaption>
   </figure>
-</section>
+</div></section>
 
-<section class="pita">
-  <div class="lebar">
-    <h2>Yang kamu lihat dari satu kali hitung</h2>
-    <div class="langkah">
-      <div>
-        <div><h3>Shalat yang harus diqadha, dengan tanggalnya</h3><p class="redup">Pada contoh ini ada 8 hari yang ternyata bukan haid. Shalat yang ditinggalkan di hari-hari itu wajib diganti.</p></div>
-        <img class="potret" loading="lazy" src="aset/mandi.png" width="932" height="808" alt="Kartu Mandi Wajib dan Qadha Shalat: mandi wajib 25 November pukul 08.00, qadha shalat 17 sampai 25 November.">
-      </div>
-      <div>
-        <div><h3>Kalender hari demi hari</h3><p class="redup">Merah untuk haid, kuning untuk istihadhah, dan garis biru untuk waktu wajib mandi.</p></div>
-        <img class="potret" loading="lazy" src="aset/kalender.png" width="932" height="778" alt="Kalender 20 hari: tujuh hari pertama berwarna merah, sisanya kuning, garis biru sesudah hari ke-15.">
-      </div>
-      <div>
-        <div><h3>Alasannya, bukan hanya jawabannya</h3><p class="redup">Setiap hasil dijelaskan langkah demi langkah, jadi bisa kamu pelajari atau kamu tanyakan lagi kepada guru.</p></div>
-        <img class="potret" loading="lazy" src="aset/kenapa.png" width="932" height="536" alt="Kartu Kenapa hasilnya begini, berisi empat langkah alasan hukum.">
-      </div>
+<section class="band tanya-tanya"><div class="lebar">
+  <div class="kepala-seksi muncul">
+    <p class="alis">Kamu tidak sendirian</p>
+    <h2>Pertanyaan yang sering <em>membuat ragu</em></h2>
+  </div>
+  <ul class="kutip">
+    <li class="muncul"><blockquote>Haidku sudah 12 hari, berhenti dua hari, lalu keluar lagi. Itu masih haid?</blockquote><p>Darah putus-putus dan melewati kebiasaan</p></li>
+    <li class="muncul"><blockquote>Sudah 45 hari setelah melahirkan, darahnya belum juga berhenti.</blockquote><p>Batas nifas dan haid sesudahnya</p></li>
+    <li class="muncul"><blockquote>Utang puasa Ramadhanku sebenarnya berapa hari?</blockquote><p>Qadha puasa dan shalat, beserta fidyahnya</p></li>
+    <li class="muncul"><blockquote>Bagaimana menjelaskan masalah istihadhah ke santri dengan contoh yang jelas?</blockquote><p>Untuk ustadzah dan pengajar fikih wanita</p></li>
+  </ul>
+  <p class="jembatan muncul">Jawabannya butuh hitungan yang teliti dan kitab di tangan. <b>Aplikasi ini mengerjakan hitungannya untukmu,</b> lalu menunjukkan alasannya satu per satu.</p>
+</div></section>
+
+<section class="band" id="cara"><div class="lebar">
+  <div class="kepala-seksi muncul">
+    <p class="alis">Cara kerja</p>
+    <h2>Tiga langkah, <em>hukumnya jelas</em></h2>
+  </div>
+  <ol class="langkah">
+    <li class="muncul"><h3>Catat darahmu</h3><p>Tanggal dan jam darah keluar dan berhenti, warnanya, serta kebiasaan haidmu. Bisa dicatat harian lewat kalender.</p></li>
+    <li class="muncul"><h3>Ketuk Hitung</h3><p>Aplikasi menimbang batas 15 hari, tamyiz, adat, dan penyempurna suci sesuai madzhab Syafi'i.</p></li>
+    <li class="muncul"><h3>Baca hasilnya</h3><p>Mana haid dan istihadhah, kapan mandi, shalat mana yang diqadha, beserta alasan dan rujukannya.</p></li>
+  </ol>
+  <div class="hasil">
+    <div class="muncul">
+      <div class="layar"><picture><source media="(max-width: 520px)" srcset="aset/mandi-hp.png" width="648" height="913"><img loading="lazy" src="aset/mandi.png" width="932" height="808" alt="Kartu Mandi Wajib dan Qadha Shalat: mandi wajib 25 November pukul 08.00, qadha shalat 17 sampai 25 November."></picture></div>
+      <div><p class="nomor">Mandi dan qadha</p><h3>Tahu persis kapan mandi, dan shalat mana yang diganti</h3><p>Lengkap dengan tanggal dan jamnya. Pada contoh ini, 8 hari ternyata bukan haid, jadi shalatnya wajib diqadha.</p></div>
+    </div>
+    <div class="muncul">
+      <div class="layar"><picture><source media="(max-width: 520px)" srcset="aset/hukum-hp.png" width="648" height="809"><img loading="lazy" src="aset/hukum.png" width="932" height="800" alt="Kronologi hukum: hari 1 sampai 7 haid, hari 8 sampai 20 istihadhah."></picture></div>
+      <div><p class="nomor">Kronologi hukum</p><h3>Hukum darah dari hari ke hari</h3><p>Haid, istihadhah, nifas, dan masa suci diurutkan sejak darah pertama keluar, termasuk darah yang putus lalu keluar lagi.</p></div>
+    </div>
+    <div class="muncul">
+      <div class="layar"><picture><source media="(max-width: 520px)" srcset="aset/kenapa-hp.png" width="648" height="704"><img loading="lazy" src="aset/kenapa.png" width="932" height="536" alt="Kartu Kenapa hasilnya begini, berisi empat langkah alasan hukum."></picture></div>
+      <div><p class="nomor">Alasan hukum</p><h3>Bukan sekadar hasil, alasannya ikut dijelaskan</h3><p>Ikuti langkah hukumnya satu per satu, lalu kirim hasilnya ke ustadzahmu lewat WhatsApp untuk ditanyakan lagi.</p></div>
     </div>
   </div>
-</section>
+</div></section>
 
-<section class="lebar dua">
-  <div>
-    <h2>Cocok kalau kamu</h2>
-    <ul class="daftar">
-      <li>haidnya sering lewat dari biasanya, atau putus lalu keluar lagi</li>
-      <li>baru melahirkan dan ingin tahu batas nifas serta haid sesudahnya</li>
-      <li>masih punya qadha puasa Ramadhan dan bingung jumlah harinya</li>
-      <li>mengajar fikih wanita dan butuh contoh hitungan yang cepat</li>
-    </ul>
+<section class="band kitab" id="rujukan"><div class="lebar">
+  <div class="muncul">
+    <p class="alis">Rujukan</p>
+    <h2>Bersandar pada <em>kitab para ulama</em></h2>
+    <p>Hitungannya mengikuti madzhab Syafi'i sebagaimana dijelaskan dalam kitab-kitab muktabar. Setiap hasil disertai alasan dan rujukannya.</p>
+    <p>Aplikasi ini dibuat oleh penulis buku <b>Risalati fil Haidh wan Nifas</b>.</p>
+    <p class="pengingat">Ini alat bantu belajar dan menghitung. Untuk kasus yang meragukan, tetap tanyakan kepada ustadz, ustadzah, atau gurumu.</p>
   </div>
-  <div>
-    <h2>Bersandar pada kitab para ulama</h2>
-    <p style="margin-top:20px">Hitungannya mengikuti madzhab Syafi'i sebagaimana dijelaskan dalam kitab-kitab muktabar, seperti <i>al-Majmu'</i>, <i>Raudhatuth Thalibin</i>, <i>Tuhfatul Muhtaj</i>, dan <i>Risalah Abi Qusyair</i>. Setiap hasil disertai alasan dan rujukannya.</p>
-    <p style="margin-top:12px">Catatanmu disimpan di HP-mu sendiri. Sesudah Premium aktif, aplikasi bisa dipakai tanpa internet.</p>
-    <p style="margin-top:12px">Di HP Android ada widget di layar utama: sudah hari ke berapa, hukum darahmu saat ini, dan sampai kapan. Tulisannya bisa disamarkan.</p>
-  </div>
-</section>
+  <ul class="muncul"><li>al-Majmu' <small>an-Nawawi</small></li><li>Raudhatuth Thalibin <small>an-Nawawi</small></li><li>Tuhfatul Muhtaj <small>Ibnu Hajar</small></li><li>Risalah Abi Qusyair</li></ul>
+</div></section>
 
 <!-- TESTIMONI: tambahkan di sini hanya testimoni asli yang sudah diizinkan pembelinya. -->
 
-<section class="pita" id="harga">
-  <div class="lebar">
-    <h2>Sekali bayar, tanpa langganan</h2>
-    <div class="harga">
-      <div class="paket pilihan">
-        <h3>Buku Risalati + Premium</h3>
-        <div class="angka">Rp99.000</div>
-        <p>Lebih hemat Rp10.000 daripada membeli terpisah. Belum termasuk ongkir.</p>
-        <p>Kode Premium dikirim lewat WhatsApp setelah pembayaran dicek, tanpa menunggu bukunya sampai.</p>
-        <a class="btn utama" href="https://forms.gle/ixKz4Qhnyr1y1g6KA">Pesan buku + Premium</a>
-      </div>
-      <div class="paket">
-        <h3>Premium saja</h3>
-        <div class="angka">Rp69.000</div>
-        <p>Semua fitur aplikasi, tanpa buku.</p>
-        <p>Satu kode untuk satu HP, dan bisa dipindah saat ganti HP.</p>
-        <a class="btn" href="https://forms.gle/jfBkrofKhmHKdW4j8">Pesan kode Premium</a>
-      </div>
-    </div>
-    <h3 style="margin-top:36px">Cara memesan</h3>
+<section class="band"><div class="lebar">
+  <div class="kepala-seksi tengah muncul">
+    <p class="alis">Isi aplikasi</p>
+    <h2>Semua yang kamu butuhkan <em>dalam satu aplikasi</em></h2>
+  </div>
+  <ul class="fitur">
+    <li class="muncul"><span class="ik" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><h3>Kalender darah</h3><p>Catat darah keluar dan berhenti setiap hari, lengkap dengan warnanya.</p></li>
+    <li class="muncul"><span class="ik" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s6 6.4 6 11a6 6 0 0 1-12 0c0-4.6 6-11 6-11z"/></svg></span><h3>Kalkulator haid dan nifas</h3><p>Dari yang normal sampai semua jenis istihadhah: tamyiz, adat, mutahayyirah.</p></li>
+    <li class="muncul"><span class="ik" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><h3>Hukum saat ini</h3><p>Langsung di Beranda: sedang haid, istihadhah, nifas, atau suci, dan sampai kapan.</p></li>
+    <li class="muncul"><span class="ik" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M4 6h16M4 18h10"/></svg></span><h3>Catatan qadha dan fidyah</h3><p>Utang shalat dan puasa dihitung, dicentang saat dibayar, berikut takaran fidyahnya.</p></li>
+    <li class="muncul"><span class="ik" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h11a5 5 0 0 1 5 5v9H9a5 5 0 0 1-5-5z"/><path d="M9 10h6M9 14h4"/></svg></span><h3>Tanya jawab dan kaidah</h3><p>Tanya jawab, kaidah fikih, ringkasan hukum, dan contoh kasus untuk belajar.</p></li>
+    <li class="muncul"><span class="ik" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><h3>Privasi terjaga</h3><p>Catatan tersimpan di HP-mu, dicadangkan ke Google Drive-mu sendiri, bisa dipakai tanpa internet.</p></li>
+  </ul>
+</div></section>
+
+<section class="band harga" id="harga"><div class="lebar">
+  <div class="kepala-seksi tengah muncul">
+    <p class="alis">Harga</p>
+    <h2>Sekali bayar, <em>untuk selamanya</em></h2>
+    <p>Tanpa langganan dan tanpa iklan. Bayar sekali, lalu pakai seterusnya.</p>
+  </div>
+  <div class="kartu-harga muncul">
+    <span class="label">Aplikasi lengkap</span>
+    <span class="nilai" data-harga="kode">Rp99.000</span>
+    <span class="sekali">sekali bayar</span>
+    <ul>
+      <li>Semua fitur di atas, tanpa ada yang dikunci</li>
+      <li>Satu Gmail untuk 2 HP, tidak perlu beli lagi saat ganti HP</li>
+      <li>Android dan iPhone</li>
+      <li>Bisa dipakai tanpa internet</li>
+    </ul>
+    <a class="btn" href="#pesan">Pesan sekarang <span class="panah" aria-hidden="true">→</span></a>
+    <p class="kecil">Pembayaran lewat transfer. Tombol unduh muncul setelah pembayaranmu kami cek.</p>
+  </div>
+</div></section>
+
+<section class="band pesan" id="pesan"><div class="lebar">
+  <div class="muncul">
+    <p class="alis">Pesan</p>
+    <h2>Pesan dalam <em>dua menit</em></h2>
     <ol class="cara">
-      <li>Isi formulir. Belum perlu membayar.</li>
-      <li>Kami kirim total dan cara bayar lewat WhatsApp.</li>
-      <li>Kirim foto bukti transfer di chat itu.</li>
-      <li>Kode dan cara memakainya kami kirim di WhatsApp.</li>
+      <li><div><b>Isi data di sini</b>Nama, nomor WhatsApp, dan alamat Gmail yang dipakai di HP-mu.</div></li>
+      <li><div><b>Transfer sesuai total</b>Untuk buku, kami hitung ongkirnya dulu dan kabari lewat WhatsApp.</div></li>
+      <li><div><b>Kirim bukti lewat WhatsApp</b>Pesannya sudah terisi, tinggal lampirkan fotonya.</div></li>
+      <li><div><b>Unduh dan masuk</b>Setelah pembayaran kami cek, tombol unduh muncul di halaman ini. Pasang aplikasinya, lalu ketuk Masuk dengan Google memakai Gmail tadi. Premium langsung aktif.</div></li>
     </ol>
   </div>
-</section>
-
-<section class="lebar" id="unduh">
-  <h2>Unduh dulu, gratis</h2>
-  <p class="redup" style="margin-top:12px;max-width:62ch">Tanpa Premium, kamu bisa mencatat darah di kalender serta mengisi status dan kebiasaan haidmu. Catatan itu tetap ada saat nanti Premium diaktifkan.</p>
-  <div class="tombol">
-    <a class="btn utama" id="apk" href="https://github.com/risalati-media/kalkulator-haid-nifas/releases/latest">Unduh untuk Android</a>
-    <a class="btn" href="https://risalati-media.github.io/kalkulator-haid-nifas/">Buka di iPhone (Safari)</a>
+  <div class="kotak">
+    <form id="form" novalidate>
+      <fieldset><legend>Pilih pesanan</legend>
+        <!-- 21 Des 2026 (keputusan penulis): satu harga, aplikasi saja. Paket buku + kode dihapus; buku saja tetap ada sebagai tambahan. -->
+        <label class="pilih"><input type="radio" name="paket" value="kode" checked><b>Aplikasi Premium</b><span class="angka" data-harga="kode">Rp99.000</span><small>Semua fitur aplikasi, sekali bayar tanpa langganan. Bisa dipindah saat ganti HP.</small></label>
+        <label class="pilih"><input type="radio" name="paket" value="buku"><b>Ingin bukunya juga?</b><span class="angka" data-harga="buku">Rp40.000</span><small>Buku cetak Risalati fil Haidh wan Nifas, karya penulis aplikasi ini. Dipesan terpisah, belum termasuk ongkir.</small></label>
+      </fieldset>
+      <!-- 21 Des 2026: pesan kesalahan tampil tepat di bawah kolomnya (salah-*), disambungkan lewat aria-describedby -->
+      <div class="isian"><label for="nama">Nama</label><input id="nama" name="nama" autocomplete="name" maxlength="80" aria-describedby="salah-nama"><p class="salah" id="salah-nama" hidden></p></div>
+      <div class="isian"><label for="wa">Nomor WhatsApp</label><input id="wa" name="wa" type="tel" inputmode="tel" autocomplete="tel" placeholder="08…" maxlength="20" aria-describedby="salah-wa"><p class="salah" id="salah-wa" hidden></p></div>
+      <div class="isian" id="kolomAlamat" hidden><label for="alamat">Alamat lengkap pengiriman</label><textarea id="alamat" name="alamat" autocomplete="street-address" maxlength="500" placeholder="Jalan, RT/RW, desa, kecamatan, kabupaten, kode pos" aria-describedby="salah-alamat"></textarea><p class="salah" id="salah-alamat" hidden></p></div>
+      <div class="isian"><label for="email">Alamat Gmail <span id="emailKet">(dipakai untuk masuk ke aplikasi)</span></label><input id="email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="120" placeholder="nama@gmail.com" aria-describedby="salah-email"><p class="salah" id="salah-email" hidden></p></div>
+      <div class="umpan" aria-hidden="true"><label>Situs <input name="situs" tabindex="-1" autocomplete="off"></label></div>
+      <button class="btn" id="kirim">Lanjut ke pembayaran</button>
+      <p class="salah" id="galat" role="alert"></p>
+      <p class="catatan">Data ini hanya dipakai untuk memproses pesananmu.</p>
+    </form>
+    <div id="bayar" tabindex="-1" hidden></div>
   </div>
-  <div style="margin-top:32px">
+</div></section>
+
+<section class="band unduh" id="tanya"><div class="lebar">
+  <div>
+    <p class="alis">Tanya jawab</p>
+    <h2>Yang sering <em>ditanyakan</em></h2>
+    <p class="redup" style="margin-top:16px">Tombol unduh muncul di halaman pesanan setelah pembayaran kami terima. Catatan darahmu tersimpan di HP-mu sendiri, dan bisa dicadangkan otomatis ke Google Drive-mu. Di HP Android juga ada widget untuk layar utama, dan tulisannya bisa disamarkan.</p>
+  </div>
+  <div>
     <details><summary>Kenapa HP-ku memberi peringatan saat memasang?</summary><p>Aplikasi ini belum ada di Play Store, jadi Android menanyakan izin dulu. Buka file yang terunduh, pilih Setelan, nyalakan "Izinkan dari sumber ini", lalu kembali dan ketuk Pasang. Unduh hanya dari halaman ini atau dari halaman GitHub Risalati Media.</p></details>
     <details><summary>Bagaimana memasangnya di iPhone?</summary><p>Buka tautannya di Safari, ketuk tombol Bagikan, lalu pilih "Tambahkan ke Layar Utama". Sesudah itu selalu buka dari ikonnya, termasuk saat mengaktifkan Premium.</p></details>
-    <details><summary>Kalau ganti HP, apakah harus beli lagi?</summary><p>Tidak. Premium bisa dipindah sendiri dari aplikasinya, sekali dalam 30 hari. Kalau HP lama hilang atau rusak, hubungi kami lewat WhatsApp tempat kamu menerima kode.</p></details>
-    <details><summary>Apakah hasilnya bisa menggantikan bertanya kepada guru?</summary><p>Tidak. Ini alat bantu belajar dan menghitung. Untuk kasus yang meragukan, kirim hasilnya ke ustadz atau ustadzah lewat tombol bagikan di aplikasi.</p></details>
+    <details><summary>Apakah perlu internet?</summary><p>Hanya saat memasang dan masuk dengan Google. Sesudah itu aplikasi bisa dipakai tanpa internet.</p></details>
+    <details><summary>Kalau ganti HP, apakah harus beli lagi?</summary><p>Tidak. Di HP baru cukup ketuk Masuk dengan Google memakai Gmail yang sama. Satu Gmail bisa dipakai di 2 HP sekaligus, dan HP lama bisa dilepas dari aplikasinya. Kalau ada kendala, hubungi kami lewat WhatsApp tempat kamu memesan.</p></details>
+    <details><summary>Berapa lama sampai bisa diunduh?</summary><p>Pembayaran dicek oleh orang, bukan otomatis, jadi tunggu sampai kami sempat memeriksanya. Halaman ini boleh ditutup. Saat dibuka lagi di HP yang sama, pesananmu masih ada.</p></details>
   </div>
-</section>
+</div></section>
+<section class="band akhir"><div class="lebar">
+  <h2>Supaya ibadahmu <em>tenang dan yakin</em></h2>
+  <p>Tidak perlu lagi menebak-nebak mana haid dan mana istihadhah. Hitung, baca alasannya, dan tanyakan kepada gurumu bila masih ragu.</p>
+  <a class="btn" href="#pesan">Dapatkan aplikasinya <span class="panah" aria-hidden="true">→</span></a>
+</div></section>
 </main>
 
-<footer class="lebar">
+<footer><div class="lebar">
   <p>Risalati Media · <a href="https://www.instagram.com/bsth_fz/">Instagram @bsth_fz</a></p>
-  <p>Hitungan menurut madzhab Syafi'i. Untuk kasus yang meragukan, tanyakan kepada ustadz, ustadzah, atau gurumu.</p>
-</footer>
+  <p>Dibuat oleh penulis buku Risalati fil Haidh wan Nifas.</p>
+  <p>Hitungan menurut madzhab Syafi'i.</p>
+</div></footer>
 
 <script>
-// Tombol Android langsung mengunduh APK terbaru. Bila gagal, tautannya tetap ke halaman rilis.
-fetch('https://api.github.com/repos/risalati-media/kalkulator-haid-nifas/releases/latest')
-  .then(function (r) { return r.ok ? r.json() : null; })
-  .then(function (d) {
-    var f = d && (d.assets || []).filter(function (a) { return /\.apk$/.test(a.name); })[0];
-    if (f) document.getElementById('apk').href = f.browser_download_url;
-  })
-  .catch(function () {});
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  // elemen baru; isinya selalu lewat textContent (data dari server tidak pernah dijadikan HTML)
+  function el(tag, kelas, teks) { var e = document.createElement(tag); if (kelas) e.className = kelas; if (teks != null) e.textContent = teks; return e; }
+
+  // ---- kalender contoh: sama dengan hasil mesin (haid 1–7, istihadhah 8–20, mandi sesudah hari 15, qadha hari 8–15)
+  var baca = $('baca');
+  for (var n = 1; n <= 20; n++) (function (n) {
+    var b = el('button', (n > 7 ? 'i' : '') + (n === 15 ? ' mandi' : ''));
+    b.type = 'button';
+    b.setAttribute('aria-pressed', n === 8);
+    b.setAttribute('aria-label', 'Hari ' + n + ', ' + (9 + n) + ' November: ' + (n < 8 ? 'haid' : 'istihadhah') + (n === 15 ? ', wajib mandi' : ''));
+    b.append(el('b', '', n), el('small', '', (9 + n) + ' Nov'));
+    b.onclick = function () {
+      $('hari').querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
+      baca.replaceChildren(el('strong', '', 'Hari ' + n + ': ' + (n < 8 ? 'haid' : 'istihadhah')),
+        n < 8 ? 'Tidak shalat, dan shalatnya tidak perlu diqadha.'
+          : n < 15 ? 'Bukan haid. Shalat yang terlanjur ditinggalkan wajib diqadha.'
+            : n === 15 ? 'Bukan haid, shalatnya diqadha. Begitu genap 15 hari, wajib mandi (garis biru).'
+              : 'Bukan haid. Sudah mandi, jadi shalat seperti biasa walau darah masih keluar.');
+    };
+    $('hari').append(b);
+  })(n);
+
+  // ---- pesanan
+  var SERVER = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? 'http://127.0.0.1:8799' : 'https://aktivasi-khn.server-aktivasi-khn.workers.dev';
+  var FORMULIR = { kode: 'https://forms.gle/jfBkrofKhmHKdW4j8', paket: 'https://forms.gle/ixKz4Qhnyr1y1g6KA', buku: 'https://forms.gle/ixKz4Qhnyr1y1g6KA' };
+  var LINK_APK = 'https://github.com/risalati-media/kalkulator-haid-nifas/releases/latest', LINK_WEB = 'https://risalati-media.github.io/kalkulator-haid-nifas/';
+  var form = $('form'), bayar = $('bayar'), galat = $('galat');
+  var rupiah = function (x) { return 'Rp' + String(x).replace(/\B(?=(\d{3})+$)/g, '.'); };
+  var simpanan = null;
+  try { simpanan = JSON.parse(localStorage.getItem('pesanan')); } catch (e) { /* tanpa penyimpanan */ }
+  function simpan(x) { simpanan = x; try { x ? localStorage.setItem('pesanan', JSON.stringify(x)) : localStorage.removeItem('pesanan'); } catch (e) { /* abaikan */ } }
+  function kirim(jalan, data) {
+    return fetch(SERVER + jalan, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(data) }).then(function (r) { return r.json(); });
+  }
+  function tombolSalin(teks) {
+    var b = el('button', 'salin', 'Salin'); b.type = 'button';
+    b.onclick = function () {
+      (navigator.clipboard ? navigator.clipboard.writeText(teks) : Promise.reject()).then(function () { b.textContent = 'Tersalin'; }, function () { prompt('Salin teks ini:', teks); });
+      setTimeout(function () { b.textContent = 'Salin'; }, 2000);
+    };
+    return b;
+  }
+  function tombolWa(p, label) { var a = el('a', 'btn', label); a.href = p.linkWa; a.target = '_blank'; a.rel = 'noopener'; return a; }
+
+  var tampilan = '';
+  function gambar(p) {
+    var sidik = JSON.stringify(p);
+    form.hidden = true; bayar.hidden = false;
+    if (sidik === tampilan) return; // tidak digambar ulang bila tidak ada yang berubah
+    tampilan = sidik;
+    var isi = [];
+    var judul = function (j, k) { isi.push(el('h3', '', j), el('p', 'redup', k)); };
+    var besar = function (teks, salin) { var d = el('div', 'total'); d.append(el('b', teks === p.kode ? 'kode' : '', teks), tombolSalin(salin)); isi.push(d); };
+    if (p.status === 'lunas') {
+      judul('Pembayaran diterima', 'Pesanan ' + p.nomor + ', ' + p.namaPaket + '. Jazakillahu khairan.');
+      if (p.kode) {
+        var t = el('div', 'tombol');
+        var apk = el('a', 'btn', 'Unduh untuk Android'); apk.href = LINK_APK;
+        var web = el('a', 'btn garis', 'Buka di iPhone (Safari)'); web.href = LINK_WEB; web.target = '_blank'; web.rel = 'noopener';
+        t.append(apk, web); isi.push(t);
+        var ol = el('ol', 'cara');
+        [['Pasang aplikasinya', 'Android: buka file yang terunduh, izinkan pemasangan, lalu Pasang. iPhone: di Safari ketuk Bagikan, lalu Tambahkan ke Layar Utama.'],
+          ['Masuk dengan Google', p.email ? 'Ketuk Masuk dengan Google dan pilih ' + p.email + '. Premium langsung aktif.' : 'Ketuk Masuk dengan Google dengan Gmail yang kamu isi saat memesan. Premium langsung aktif.']]
+          .forEach(function (x) { var li = el('li'), d = el('div'); d.append(el('b', '', x[0]), x[1]); li.append(d); ol.append(li); });
+        isi.push(ol, el('h3', '', 'Kode cadangan'), el('p', 'redup', 'Pakai kode ini bila kamu masuk dengan Gmail lain. Di aplikasi pilih Masukkan kode.'));
+        besar(p.kode, p.kode);
+        isi.push(el('p', 'catatan', 'Simpan kode ini baik-baik. Satu Gmail bisa dipakai di 2 HP.'));
+      }
+      if (p.paket !== 'kode') isi.push(el('p', 'catatan', p.resi ? 'Buku sudah dikirim. Nomor resi: ' + p.resi : 'Buku segera kami kirim. Nomor resinya akan muncul di sini.'));
+    } else if (p.status === 'batal' || p.status === 'lewat') {
+      judul(p.status === 'batal' ? 'Pesanan dibatalkan' : 'Pesanan sudah lewat 7 hari', p.status === 'batal' ? 'Pesanan ' + p.nomor + ' tidak dilanjutkan.' : 'Kalau sudah terlanjur membayar, kabari kami lewat WhatsApp. Kalau belum, silakan pesan lagi.');
+      isi.push(tombolWa(p, 'Hubungi lewat WhatsApp'));
+    } else if (p.total === null) {
+      judul('Pesanan ' + p.nomor + ' tercatat', 'Kirim pesanannya lewat WhatsApp supaya kami hitung ongkirnya. Totalnya akan muncul di sini dan kami kabari di chat.');
+      isi.push(tombolWa(p, 'Kirim pesanan ke WhatsApp'));
+    } else {
+      judul('Transfer tepat ' + rupiah(p.total), 'Pesanan ' + p.nomor + ', ' + p.namaPaket + '. Angka terakhirnya khusus untukmu, jadi jangan dibulatkan.');
+      besar(rupiah(p.total), String(p.total));
+      if (p.caraBayar.length) {
+        var ul = el('ul', 'rek');
+        p.caraBayar.forEach(function (c) { var li = el('li'), no = (c.match(/\d[\d .-]{5,}\d/) || [''])[0].replace(/\D/g, ''); li.append(el('span', '', c)); if (no) li.append(tombolSalin(no)); ul.append(li); });
+        isi.push(ul, tombolWa(p, 'Sudah transfer, kirim bukti'));
+      } else isi.push(tombolWa(p, 'Minta nomor rekening lewat WhatsApp'));
+      isi.push(el('p', 'catatan', 'Setelah pembayaran kami cek, ' + (p.paket === 'buku' ? 'statusnya muncul' : 'tombol unduh aplikasi muncul') + ' di halaman ini. Halaman boleh ditutup dan dibuka lagi nanti di HP ini.'));
+    }
+    var lagi = el('button', 'tautan', 'Buat pesanan lain'); lagi.type = 'button';
+    lagi.onclick = function () {
+      if (p.status !== 'batal' && p.status !== 'lewat' && !confirm('Pesanan ' + p.nomor + ' tidak akan tampil lagi di halaman ini' + (p.kode ? '. Pastikan aplikasinya sudah terpasang dan kode cadangannya sudah kamu simpan' : '') + '. Lanjut?')) return;
+      simpan(null); tampilan = ''; bayar.hidden = true; form.hidden = false; $('nama').focus();
+    };
+    isi.push(lagi);
+    bayar.replaceChildren.apply(bayar, isi);
+  }
+  var tunggu = null;
+  function periksa() {
+    clearTimeout(tunggu);
+    if (!simpanan || document.hidden) return;
+    var ini = simpanan;
+    kirim('/v1/pesanan', { nomor: ini.nomor, rahasia: ini.rahasia }).then(function (r) {
+      if (simpanan !== ini) return;
+      if (r.ok) gambar(r.pesanan); else if (r.alasan === 'tidak_dikenal') { simpan(null); bayar.hidden = true; form.hidden = false; return; }
+      if (!r.ok || r.pesanan.status === 'menunggu') tunggu = setTimeout(periksa, 30000);
+    }).catch(function () { tunggu = setTimeout(periksa, 60000); });
+  }
+  document.addEventListener('visibilitychange', periksa);
+  periksa();
+
+  function aturKolom() { var kode = form.paket.value === 'kode'; $('kolomAlamat').hidden = kode; $('emailKet').textContent = kode ? '(dipakai untuk masuk ke aplikasi)' : '(boleh kosong)'; }
+  form.addEventListener('change', function (e) { if (e.target.name === 'paket') { aturKolom(); tandai('alamat', ''); tandai('email', ''); } });
+  // tautan dari aplikasi: ?paket=buku memilih buku langsung (21 Des 2026)
+  var dipilih = new URLSearchParams(location.search).get('paket');
+  if (dipilih === 'kode' || dipilih === 'buku') form.paket.value = dipilih;
+  aturKolom();
+  var PESAN = { nama: 'Isi namamu dulu.', wa: 'Nomor WhatsApp belum benar. Contoh: 0812 3456 7890.', email: 'Isi alamat Gmail yang dipakai di HP-mu. Contoh: nama@gmail.com.', alamat: 'Tulis alamat lengkapnya supaya buku sampai.', terlalu_sering: 'Terlalu banyak pesanan dari jaringan ini. Coba lagi satu jam lagi.' };
+  var KOLOM = ['nama', 'wa', 'email', 'alamat'];
+  function tandai(k, pesan) { var s = $('salah-' + k); s.textContent = pesan || ''; s.hidden = !pesan; $(k).setAttribute('aria-invalid', !!pesan); }
+  // kesalahan isian tampil di bawah kolomnya; kesalahan lain (jaringan, terlalu sering) di bawah tombol
+  function salah(alasan) {
+    var kolom = KOLOM.indexOf(alasan) >= 0;
+    KOLOM.forEach(function (k) { tandai(k, k === alasan ? PESAN[k] : ''); });
+    galat.textContent = kolom ? '' : PESAN[alasan] || 'Pesanan belum terkirim. Periksa internetmu, lalu coba lagi.';
+    if (kolom) $(alasan).focus();
+    else if (!PESAN[alasan]) { var a = el('a', '', ' Atau pesan lewat formulir.'); a.href = FORMULIR[form.paket.value]; galat.append(a); }
+  }
+  form.addEventListener('input', function (e) { if (KOLOM.indexOf(e.target.name) >= 0 && e.target.getAttribute('aria-invalid') === 'true') tandai(e.target.name, ''); });
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var d = { sumber: new URLSearchParams(location.search).get('dari') || '' };
+    ['paket', 'nama', 'wa', 'email', 'alamat', 'situs'].forEach(function (k) { d[k] = form.elements[k].value.trim(); });
+    var wa = d.wa.replace(/\D/g, '');
+    if (d.nama.length < 2) return salah('nama');
+    if (wa.length < 9 || wa.length > 15) return salah('wa');
+    if (d.paket === 'kode' ? !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email) : d.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)) return salah('email');
+    if (d.paket !== 'kode' && d.alamat.length < 15) return salah('alamat');
+    galat.textContent = ''; KOLOM.forEach(function (k) { tandai(k, ''); });
+    var b = $('kirim'); b.disabled = true; b.textContent = 'Mengirim…';
+    kirim('/v1/pesan', d).then(function (r) {
+      if (!r.ok) return salah(r.alasan);
+      simpan({ nomor: r.pesanan.nomor, rahasia: r.rahasia });
+      gambar(r.pesanan);
+      bayar.focus({ preventScroll: true });
+      $('pesan').querySelector('.kotak').scrollIntoView({ block: 'start' });
+      tunggu = setTimeout(periksa, 30000);
+    }).catch(function () { salah('jaringan'); }).then(function () { b.disabled = false; b.textContent = 'Lanjut ke pembayaran'; });
+  });
+
+  // ---- tombol Android (hanya tampil setelah lunas) langsung mengunduh APK terbaru. Bila gagal, tautannya ke halaman rilis.
+  fetch('https://api.github.com/repos/risalati-media/kalkulator-haid-nifas/releases/latest')
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (d) { var f = d && (d.assets || []).filter(function (a) { return /\.apk$/.test(a.name); })[0]; if (f) { LINK_APK = f.browser_download_url; tampilan = ''; if (simpanan && !bayar.hidden) periksa(); } })
+    .catch(function () {});
+})();
+</script>
+<script>
+// muncul pelan saat digulir (21 Des 2026). Tanpa IntersectionObserver semuanya langsung tampil.
+(function () {
+  var el = document.querySelectorAll('.muncul');
+  if (!('IntersectionObserver' in window)) { el.forEach(function (e) { e.classList.add('tampak'); }); return; }
+  var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('tampak'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -8% 0px' });
+  el.forEach(function (e) { io.observe(e); });
+})();
 </script>
 </body>
 </html>
