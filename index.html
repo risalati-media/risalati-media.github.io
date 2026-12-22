@@ -192,6 +192,8 @@ ol.cara b { font-weight: 600; color: var(--anggur); display: block; }
 .total b { font-size: clamp(1.9rem, 7vw, 2.5rem); line-height: 1.15; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
 .total b.kode { font-size: clamp(.95rem, 4.3vw, 1.7rem); white-space: nowrap; }
 #bayar h3 + p { margin-top: 6px; }
+#bayar h3:not(:first-child) { margin-top: 30px; }
+#bayar .tombol { margin-top: 12px; gap: 0 12px; }
 .salin { min-height: 44px; padding: 8px 18px; border-radius: 99px; border: 1.5px solid currentColor; background: transparent; font-weight: 600; cursor: pointer; }
 .rek { list-style: none; margin: 8px 0 0; padding: 0; }
 .rek li { display: flex; gap: 12px; align-items: center; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--garis); overflow-wrap: anywhere; }
@@ -354,7 +356,7 @@ footer a { color: #fff; display: inline-block; padding: 11px 0; } footer p + p {
       <li>Bisa dipakai tanpa internet</li>
     </ul>
     <a class="btn" href="#pesan">Pesan sekarang <span class="panah" aria-hidden="true">→</span></a>
-    <p class="kecil">Pembayaran lewat transfer. Tombol unduh muncul setelah pembayaranmu kami cek.</p>
+    <p class="kecil">Bayar lewat QRIS, e-wallet, virtual account, atau minimarket. Tombol unduh muncul begitu pembayaran berhasil.</p>
   </div>
 </div></section>
 
@@ -364,9 +366,9 @@ footer a { color: #fff; display: inline-block; padding: 11px 0; } footer p + p {
     <h2>Pesan dalam <em>dua menit</em></h2>
     <ol class="cara">
       <li><div><b>Isi data di sini</b>Nama, nomor WhatsApp, dan alamat Gmail yang dipakai di HP-mu.</div></li>
-      <li><div><b>Transfer sesuai total</b>Untuk buku, kami hitung ongkirnya dulu dan kabari lewat WhatsApp.</div></li>
-      <li><div><b>Kirim bukti lewat WhatsApp</b>Pesannya sudah terisi, tinggal lampirkan fotonya.</div></li>
-      <li><div><b>Unduh dan masuk</b>Setelah pembayaran kami cek, tombol unduh muncul di halaman ini. Pasang aplikasinya, lalu ketuk Masuk dengan Google memakai Gmail tadi. Premium langsung aktif.</div></li>
+      <li><div><b>Bayar di halaman ini</b>Lewat QRIS, e-wallet (GoPay, ShopeePay, dan lainnya), virtual account bank, atau minimarket.</div></li>
+      <li><div><b>Langsung unduh</b>Begitu pembayaran berhasil, kode, tombol unduh, panduan, dan link grup WhatsApp muncul otomatis.</div></li>
+      <li><div><b>Masuk dengan Google</b>Pasang aplikasinya, lalu ketuk Masuk dengan Google memakai Gmail tadi. Premium langsung aktif.</div></li>
     </ol>
   </div>
   <div class="kotak">
@@ -401,7 +403,8 @@ footer a { color: #fff; display: inline-block; padding: 11px 0; } footer p + p {
     <details><summary>Bagaimana memasangnya di iPhone?</summary><p>Buka tautannya di Safari, ketuk tombol Bagikan, lalu pilih "Tambahkan ke Layar Utama". Sesudah itu selalu buka dari ikonnya, termasuk saat mengaktifkan Premium.</p></details>
     <details><summary>Apakah perlu internet?</summary><p>Hanya saat memasang dan masuk dengan Google. Sesudah itu aplikasi bisa dipakai tanpa internet.</p></details>
     <details><summary>Kalau ganti HP, apakah harus beli lagi?</summary><p>Tidak. Di HP baru cukup ketuk Masuk dengan Google memakai Gmail yang sama. Satu Gmail bisa dipakai di 2 HP sekaligus, dan HP lama bisa dilepas dari aplikasinya. Kalau ada kendala, hubungi kami lewat WhatsApp tempat kamu memesan.</p></details>
-    <details><summary>Berapa lama sampai bisa diunduh?</summary><p>Pembayaran dicek oleh orang, bukan otomatis, jadi tunggu sampai kami sempat memeriksanya. Halaman ini boleh ditutup. Saat dibuka lagi di HP yang sama, pesananmu masih ada.</p></details>
+    <details><summary>Berapa lama sampai bisa diunduh?</summary><p>Langsung. Begitu pembayaran lewat QRIS, e-wallet, virtual account, atau minimarket berhasil, tombol unduh dan kodenya muncul di halaman ini. Kalau memilih transfer manual, tunggu sampai kami memeriksanya. Halaman ini boleh ditutup; saat dibuka lagi di HP yang sama, pesananmu masih ada.</p></details>
+    <details><summary>Ada panduan pemakaiannya?</summary><p>Ada. <a href="panduan.html">Baca panduan pemasangan dan aktivasi</a>. Pembeli juga bisa bergabung ke grup WhatsApp untuk kabar pembaruan dan diskusi.</p></details>
   </div>
 </div></section>
 <section class="band akhir"><div class="lebar">
@@ -488,6 +491,15 @@ footer a { color: #fff; display: inline-block; padding: 11px 0; } footer p + p {
         isi.push(ol, el('h3', '', 'Kode cadangan'), el('p', 'redup', 'Pakai kode ini bila kamu masuk dengan Gmail lain. Di aplikasi pilih Masukkan kode.'));
         besar(p.kode, p.kode);
         isi.push(el('p', 'catatan', 'Simpan kode ini baik-baik. Satu Gmail bisa dipakai di 2 HP.'));
+        // 22 Des 2026: komunitas WhatsApp dan panduan pemakaian
+        if (p.komunitas || p.panduan) {
+          isi.push(el('h3', '', 'Selanjutnya'));
+          var lanjut = el('div', 'tombol');
+          if (p.komunitas) { var g = el('a', 'btn', 'Gabung grup WhatsApp'); g.href = p.komunitas; g.target = '_blank'; g.rel = 'noopener'; lanjut.append(g); }
+          if (p.panduan) { var pd = el('a', 'btn garis', 'Panduan pemakaian'); pd.href = p.panduan; pd.target = '_blank'; pd.rel = 'noopener'; lanjut.append(pd); }
+          isi.push(lanjut);
+          if (p.komunitas) isi.push(el('p', 'catatan', 'Di grup ada kabar pembaruan aplikasi dan tempat berdiskusi.'));
+        }
       }
       if (p.paket !== 'kode') isi.push(el('p', 'catatan', p.resi ? 'Buku sudah dikirim. Nomor resi: ' + p.resi : 'Buku segera kami kirim. Nomor resinya akan muncul di sini.'));
     } else if (p.status === 'batal' || p.status === 'lewat') {
@@ -496,6 +508,16 @@ footer a { color: #fff; display: inline-block; padding: 11px 0; } footer p + p {
     } else if (p.total === null) {
       judul('Pesanan ' + p.nomor + ' tercatat', 'Kirim pesanannya lewat WhatsApp supaya kami hitung ongkirnya. Totalnya akan muncul di sini dan kami kabari di chat.');
       isi.push(tombolWa(p, 'Kirim pesanan ke WhatsApp'));
+    } else if (p.bayarOtomatis && !manual) {
+      // 22 Des 2026: bayar otomatis lewat Midtrans (QRIS, e-wallet, virtual account, minimarket)
+      judul('Selesaikan pembayaran', 'Pesanan ' + p.nomor + ', ' + p.namaPaket + '. Bayar lewat QRIS, e-wallet, virtual account bank, atau minimarket.');
+      var tot = el('div', 'total'); tot.append(el('b', '', rupiah(p.total))); isi.push(tot);
+      var tb = el('button', 'btn', 'Bayar sekarang'); tb.type = 'button'; tb.id = 'tombolBayar'; tb.onclick = bukaBayar; isi.push(tb);
+      isi.push(el('p', 'salah', '')); isi[isi.length - 1].id = 'galatBayar'; isi[isi.length - 1].setAttribute('role', 'alert');
+      isi.push(el('p', 'catatan', 'Begitu pembayaran berhasil, kode Premium, tombol unduh, dan langkah masuknya langsung muncul di sini. Halaman boleh ditutup dan dibuka lagi nanti di HP ini.'));
+      var mn = el('button', 'tautan', 'Bayar dengan transfer manual'); mn.type = 'button';
+      mn.onclick = function () { manual = true; tampilan = ''; gambar(p); };
+      isi.push(mn);
     } else {
       judul('Transfer tepat ' + rupiah(p.total), 'Pesanan ' + p.nomor + ', ' + p.namaPaket + '. Angka terakhirnya khusus untukmu, jadi jangan dibulatkan.');
       besar(rupiah(p.total), String(p.total));
@@ -514,6 +536,48 @@ footer a { color: #fff; display: inline-block; padding: 11px 0; } footer p + p {
     isi.push(lagi);
     bayar.replaceChildren.apply(bayar, isi);
   }
+  // ---- Midtrans Snap (22 Des 2026): popup pembayaran; status lunas tetap dipastikan server
+  var manual = false, snapDimuat = null, cepatSampai = 0;
+  function muatSnap(klien, produksi) {
+    if (snapDimuat) return snapDimuat;
+    snapDimuat = new Promise(function (ok, gagal) {
+      var sc = document.createElement('script');
+      sc.src = produksi ? 'https://app.midtrans.com/snap/snap.js' : 'https://app.sandbox.midtrans.com/snap/snap.js';
+      sc.setAttribute('data-client-key', klien);
+      sc.onload = function () { ok(window.snap); };
+      sc.onerror = function () { snapDimuat = null; gagal(new Error('snap')); };
+      document.head.append(sc);
+    });
+    return snapDimuat;
+  }
+  function bukaBayar() {
+    if (!simpanan) return;
+    var tb = $('tombolBayar'), gl = $('galatBayar');
+    if (tb) { tb.disabled = true; tb.textContent = 'Membuka pembayaran…'; }
+    if (gl) gl.textContent = '';
+    var pulih = function () { if (tb) { tb.disabled = false; tb.textContent = 'Bayar sekarang'; } };
+    kirim('/v1/bayar', { nomor: simpanan.nomor, rahasia: simpanan.rahasia }).then(function (r) {
+      if (!r.ok) {
+        if (r.alasan === 'tidak_tersedia') { manual = true; tampilan = ''; return periksa(); }
+        if (r.alasan === 'status') return periksa();
+        throw new Error(r.alasan);
+      }
+      return muatSnap(r.klien, r.produksi).then(function (snap) {
+        pulih();
+        snap.pay(r.token, {
+          onSuccess: periksaCepat, onPending: periksaCepat,
+          onError: function () { if ($('galatBayar')) $('galatBayar').textContent = 'Pembayaran belum berhasil. Coba lagi, atau pilih cara bayar lain.'; },
+          onClose: periksaCepat,
+        });
+      });
+    }).catch(function () {
+      pulih();
+      if ($('galatBayar')) $('galatBayar').textContent = 'Halaman pembayaran belum bisa dibuka. Periksa internetmu lalu coba lagi, atau bayar dengan transfer manual.';
+    });
+  }
+  /** setelah popup ditutup atau dibayar: periksa tiap 5 detik selama 3 menit */
+  function periksaCepat() { cepatSampai = Date.now() + 180e3; periksa(); }
+
   var tunggu = null;
   function periksa() {
     clearTimeout(tunggu);
@@ -522,7 +586,7 @@ footer a { color: #fff; display: inline-block; padding: 11px 0; } footer p + p {
     kirim('/v1/pesanan', { nomor: ini.nomor, rahasia: ini.rahasia }).then(function (r) {
       if (simpanan !== ini) return;
       if (r.ok) gambar(r.pesanan); else if (r.alasan === 'tidak_dikenal') { simpan(null); bayar.hidden = true; form.hidden = false; return; }
-      if (!r.ok || r.pesanan.status === 'menunggu') tunggu = setTimeout(periksa, 30000);
+      if (!r.ok || r.pesanan.status === 'menunggu') tunggu = setTimeout(periksa, Date.now() < cepatSampai ? 5000 : 30000);
     }).catch(function () { tunggu = setTimeout(periksa, 60000); });
   }
   document.addEventListener('visibilitychange', periksa);
@@ -560,8 +624,10 @@ footer a { color: #fff; display: inline-block; padding: 11px 0; } footer p + p {
     kirim('/v1/pesan', d).then(function (r) {
       if (!r.ok) return salah(r.alasan);
       simpan({ nomor: r.pesanan.nomor, rahasia: r.rahasia });
+      manual = false;
       gambar(r.pesanan);
       bayar.focus({ preventScroll: true });
+      if (r.pesanan.bayarOtomatis) bukaBayar();
       $('pesan').querySelector('.kotak').scrollIntoView({ block: 'start' });
       tunggu = setTimeout(periksa, 30000);
     }).catch(function () { salah('jaringan'); }).then(function () { b.disabled = false; b.textContent = 'Lanjut ke pembayaran'; });
