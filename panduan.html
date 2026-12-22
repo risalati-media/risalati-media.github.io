@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panduan Kalkulator Haid dan Nifas: pasang, aktifkan, dan mulai menghitung</title>
+<meta name="description" content="Cara memasang Kalkulator Haid dan Nifas di Android dan iPhone, mengaktifkan Premium dengan akun Google, pindah HP, dan mulai menghitung.">
+<meta name="theme-color" content="#fbf5f1">
+<link rel="icon" href="aset/ikon-192.png">
+<!-- 22 Des 2026: panduan untuk pembeli (ditautkan dari halaman pesanan setelah lunas) -->
+<style>
+@font-face { font-family: Poppins; font-weight: 400; font-display: swap; src: url(aset/poppins-latin-400-normal.woff2) format('woff2'); }
+@font-face { font-family: Poppins; font-weight: 600; font-display: swap; src: url(aset/poppins-latin-600-normal.woff2) format('woff2'); }
+:root { --krem: #fbf5f1; --anggur: #47142e; --haid: #b5405a; --mawar: #f4d9e0; --teks: #2b1820; --teks2: #6b5560; --garis: #ead8dd; --biru: #2f6bd6; --serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 80px; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--krem); color: var(--teks); font: 400 1rem/1.7 Poppins, system-ui, sans-serif; }
+a { color: var(--haid); }
+:focus-visible { outline: 3px solid var(--biru); outline-offset: 3px; }
+.lebar { max-width: 760px; margin: 0 auto; padding: 0 max(20px, 5vw); }
+header { position: sticky; top: 0; z-index: 5; background: rgba(251, 245, 241, .9); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid rgba(71, 20, 46, .07); }
+header .lebar { display: flex; align-items: center; gap: 10px; min-height: 64px; font-weight: 600; color: var(--anggur); text-decoration: none; }
+header img { width: 32px; height: 32px; border-radius: 9px; }
+header a.kembali { margin-left: auto; font-weight: 400; font-size: .92rem; color: var(--teks2); }
+h1, h2 { font-family: var(--serif); color: var(--anggur); line-height: 1.15; margin: 0; }
+h1 { font-size: clamp(2rem, 6vw, 2.8rem); }
+h1 em { color: var(--haid); }
+h2 { font-size: clamp(1.4rem, 4vw, 1.75rem); margin-bottom: 14px; }
+.buka { padding: 48px 0 24px; }
+.buka p { color: var(--teks2); margin: 14px 0 0; font-size: 1.05rem; }
+.isi-daftar { list-style: none; padding: 0; margin: 24px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.isi-daftar a { display: inline-block; padding: 8px 14px; border-radius: 99px; background: #fff; border: 1px solid var(--garis); text-decoration: none; color: var(--anggur); font-size: .9rem; }
+section.kartu { background: #fff; border-radius: 26px; padding: clamp(22px, 5vw, 36px); margin: 18px 0; box-shadow: 0 20px 50px -36px rgba(71, 20, 46, .4); }
+ol.langkah { margin: 0; padding: 0; list-style: none; counter-reset: n; display: grid; gap: 14px; }
+ol.langkah li { counter-increment: n; display: grid; grid-template-columns: 34px 1fr; gap: 12px; }
+ol.langkah li::before { content: counter(n); width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--anggur); color: #fff; font-weight: 600; font-size: .9rem; }
+b { color: var(--anggur); font-weight: 600; }
+.catatan { margin: 16px 0 0; padding: 14px 16px; border-radius: 16px; background: var(--krem); color: var(--teks2); font-size: .92rem; }
+.catatan b { color: var(--teks); }
+footer { padding: 32px 0 56px; color: var(--teks2); font-size: .9rem; }
+</style>
+</head>
+<body>
+<header><a class="lebar" href="./"><img src="aset/ikon-192.png" alt="" width="32" height="32">Kalkulator Haid dan Nifas<span class="kembali">Halaman utama</span></a></header>
+<main class="lebar">
+  <div class="buka">
+    <h1>Panduan <em>pemakaian</em></h1>
+    <p>Dari memasang aplikasi sampai hasil hitungan pertamamu. Simpan halaman ini, siapa tahu nanti perlu lagi.</p>
+    <ul class="isi-daftar">
+      <li><a href="#android">Pasang di Android</a></li><li><a href="#iphone">Pasang di iPhone</a></li><li><a href="#aktivasi">Aktivasi</a></li>
+      <li><a href="#hp">Ganti HP</a></li><li><a href="#mulai">Mulai menghitung</a></li><li><a href="#cadangan">Cadangan data</a></li><li><a href="#bantuan">Bantuan</a></li>
+    </ul>
+  </div>
+
+  <section class="kartu" id="android">
+    <h2>Memasang di Android</h2>
+    <ol class="langkah">
+      <li><div>Di halaman pesananmu, ketuk <b>Unduh untuk Android</b>.</div></li>
+      <li><div>Buka file yang terunduh. Bila muncul peringatan, pilih <b>Setelan</b>, nyalakan <b>Izinkan dari sumber ini</b>, lalu kembali.</div></li>
+      <li><div>Ketuk <b>Pasang</b>, lalu <b>Buka</b>.</div></li>
+    </ol>
+    <p class="catatan">Peringatan itu muncul karena aplikasi ini belum ada di Play Store. Unduh hanya dari halaman pesananmu atau dari halaman GitHub Risalati Media.</p>
+  </section>
+
+  <section class="kartu" id="iphone">
+    <h2>Memasang di iPhone</h2>
+    <ol class="langkah">
+      <li><div>Di halaman pesananmu, ketuk <b>Buka di iPhone (Safari)</b>. Pastikan terbuka di Safari.</div></li>
+      <li><div>Ketuk tombol <b>Bagikan</b> (kotak dengan panah ke atas), lalu pilih <b>Tambahkan ke Layar Utama</b>.</div></li>
+      <li><div>Sesudah itu, selalu buka aplikasinya dari ikon di layar utama, termasuk saat mengaktifkan Premium.</div></li>
+    </ol>
+  </section>
+
+  <section class="kartu" id="aktivasi">
+    <h2>Mengaktifkan Premium</h2>
+    <ol class="langkah">
+      <li><div>Buka aplikasinya. Layar pertama berisi pilihan masuk.</div></li>
+      <li><div>Ketuk <b>Masuk dengan Google</b>, lalu pilih <b>Gmail yang kamu isi saat memesan</b>.</div></li>
+      <li><div>Premium langsung aktif. Internet hanya perlu sekali ini; sesudahnya aplikasi bisa dipakai tanpa internet.</div></li>
+    </ol>
+    <p class="catatan">Muncul pesan <b>Belum ada pembelian</b>? Pastikan Gmail yang dipilih sama dengan saat memesan. Atau gulir ke bawah, isi kolom <b>Punya kode?</b> dengan kode cadangan dari halaman pesananmu (RSL-XXXX-XXXX-XXXX), lalu ketuk <b>Aktifkan</b>.</p>
+  </section>
+
+  <section class="kartu" id="hp">
+    <h2>Dua HP dan ganti HP</h2>
+    <ol class="langkah">
+      <li><div>Satu Gmail bisa dipakai di <b>2 HP</b>. Di HP kedua cukup pasang aplikasinya lalu <b>Masuk dengan Google</b>.</div></li>
+      <li><div>Ganti HP? Di HP baru, Masuk dengan Google. Bila kedua jatah sudah terpakai, aplikasi menampilkan daftar HP-mu; lepaskan HP yang sudah tidak dipakai.</div></li>
+      <li><div>Daftar HP juga bisa dilihat di menu <b>Premium</b> → <b>Akun Google</b> → <b>Lihat HP yang memakai Premium</b>.</div></li>
+    </ol>
+    <p class="catatan">Melepas HP dari aplikasi bisa sekali dalam 30 hari. HP hilang atau rusak dan perlu bantuan? Hubungi kami lewat WhatsApp.</p>
+  </section>
+
+  <section class="kartu" id="mulai">
+    <h2>Mulai menghitung</h2>
+    <ol class="langkah">
+      <li><div>Isi kebiasaan haid dan nifasmu sekali saja di <b>Pengaturan</b> → <b>Diri saya</b> → <b>Status haid &amp; nifas</b>.</div></li>
+      <li><div>Catat darah keluar dan berhenti di <b>Kalender Darah</b>, lengkap dengan warnanya.</div></li>
+      <li><div>Buka <b>Kalkulator</b>, pilih Haid atau Nifas, lalu ketuk <b>Hitung</b>.</div></li>
+      <li><div>Baca hasilnya: mana haid dan istihadhah, kapan wajib mandi, dan shalat mana yang diqadha. Ketuk <b>Kenapa hasilnya begini?</b> untuk melihat alasannya.</div></li>
+    </ol>
+    <p class="catatan">Hasilnya bisa dikirim ke ustadzah atau gurumu lewat tombol <b>WhatsApp</b> di bawah hasil, untuk ditanyakan lagi bila masih ragu.</p>
+  </section>
+
+  <section class="kartu" id="cadangan">
+    <h2>Cadangan data</h2>
+    <p style="margin:0">Catatanmu tersimpan di HP-mu sendiri. Supaya aman saat HP hilang atau ganti HP, buka <b>Pengaturan</b> → <b>Cadangan data</b>, lalu nyalakan cadangan otomatis ke Google Drive-mu. Di HP baru, pulihkan dari menu yang sama.</p>
+  </section>
+
+  <section class="kartu" id="bantuan">
+    <h2>Butuh bantuan?</h2>
+    <p style="margin:0">Tanyakan di grup WhatsApp pembeli (linknya ada di halaman pesananmu), atau hubungi kami lewat WhatsApp yang sama dengan saat memesan. Bisa juga lewat menu <b>Tanya &amp; Masukan</b> di dalam aplikasi, atau Instagram <a href="https://www.instagram.com/bsth_fz/">@bsth_fz</a>.</p>
+  </section>
+</main>
+<footer><div class="lebar">Risalati Media · Dibuat oleh penulis buku Risalati fil Haidh wan Nifas.</div></footer>
+</body>
+</html>
