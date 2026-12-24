@@ -16,6 +16,19 @@
     return fetch(T.SERVER + jalan, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(data) })
       .then(function (r) { return r.json(); });
   };
+  /** 24 Des 2026: pasang harga dan sisa kuota perkenalan dari server. Sesudah kuota habis, coretan hilang. */
+  T.pasangHarga = function (h) {
+    var semua = function (sifat, f) { document.querySelectorAll('[data-' + sifat + ']').forEach(function (e) { f(e, h.harga[e.dataset[sifat]]); }); };
+    semua('harga', function (e, x) { if (x) e.textContent = T.rupiah(x.jual); });
+    semua('normal', function (e, x) { if (x) e.textContent = T.rupiah(x.normal); });
+    semua('coret', function (e, x) { if (x) e.textContent = T.rupiah(x.normal); e.hidden = !h.perkenalan; });
+    semua('perkenalan', function (e) { e.hidden = !h.perkenalan; });
+    semua('biasa', function (e) { e.hidden = h.perkenalan; });
+    semua('sisa', function (e) { e.textContent = 'Sisa ' + h.sisa + ' dari ' + h.kuota + '.'; });
+  };
+  T.muatHarga = function () {
+    return fetch(T.SERVER + '/v1/harga').then(function (r) { return r.json(); }).then(function (h) { if (h.ok) T.pasangHarga(h); }).catch(function () { /* tanpa internet: harga yang tertulis; server memeriksa lagi saat memesan */ });
+  };
   // pesanan terakhir disimpan di HP pembeli (kunci "pesanan", sama dengan halaman lama)
   T.ambil = function () { try { return JSON.parse(localStorage.getItem('pesanan')); } catch (e) { return null; } };
   T.simpan = function (x) { try { x ? localStorage.setItem('pesanan', JSON.stringify(x)) : localStorage.removeItem('pesanan'); } catch (e) { /* abaikan */ } };
