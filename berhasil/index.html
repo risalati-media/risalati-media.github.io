@@ -92,7 +92,7 @@
       var x = kartu();
       x.append(el('h1', '', p.status === 'batal' ? 'Pesanan dibatalkan' : 'Pesanan sudah lewat 7 hari'),
         el('p', 'redup', p.status === 'batal' ? 'Pesanan ' + p.nomor + ' tidak dilanjutkan.' : 'Kalau sudah terlanjur membayar, kabari kami lewat WhatsApp. Kalau belum, silakan pesan lagi.'));
-      var tx = el('div', 'tombol'); tx.append(tautan(p.linkWa, 'btn wa', 'Hubungi lewat WhatsApp', true), tautan('../checkout/', 'btn garis', 'Pesan lagi'));
+      var tx = el('div', 'tombol'); tx.append(tautan(p.linkWa, 'btn wa', 'Hubungi lewat WhatsApp', true), tautan('../checkout/', 'btn beli garis', 'Pesan lagi'));
       x.append(tx); bagian.push(x);
     } else if (p.total === null) {
       var o = kartu();
@@ -130,7 +130,7 @@
   function kosong(judul, teks) {
     var k = kartu();
     k.append(el('h1', '', judul), el('p', 'redup', teks));
-    var t = el('div', 'tombol'); t.append(tautan('../checkout/', 'btn', 'Dapatkan aplikasinya')); k.append(t);
+    var t = el('div', 'tombol'); t.append(tautan('../checkout/', 'btn beli', 'Dapatkan aplikasinya')); k.append(t);
     isi.replaceChildren(k);
   }
 
