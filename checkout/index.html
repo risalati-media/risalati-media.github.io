@@ -35,7 +35,9 @@
     </ul>
   </section>
 
-  <form id="form" novalidate>
+  <!-- 24 Des 2026 (keputusan penulis): data-otomatis="0" = hanya transfer manual yang tampil, selama Midtrans belum produksi.
+       Ganti ke "1" bersamaan dengan MIDTRANS_PRODUKSI = "1" di wrangler.toml (dijaga tes). Uji Sandbox: /checkout/?midtrans -->
+  <form id="form" data-otomatis="0" novalidate>
     <section class="kartu" aria-labelledby="judul-data">
       <h2 id="judul-data">Data pembeli</h2>
       <p class="redup">Kode aktivasi dikirim ke email ini.</p>
@@ -136,6 +138,11 @@
       while (n && !n.classList.contains('kelompok')) { if (!n.hidden) ada = true; n = n.nextElementSibling; }
       k.hidden = !ada;
     });
+  }
+  if (form.dataset.otomatis !== '1' && !new URLSearchParams(location.search).has('midtrans')) {
+    saringMetode([]);
+    form.querySelectorAll('.kelompok').forEach(function (k) { k.hidden = true; });
+    form.querySelector('input[value=manual]').checked = true;
   }
   // pesanan yang sudah dibuat di halaman ini (dipakai lagi bila popup ditutup lalu tombol ditekan lagi)
   var pesanan = null;
