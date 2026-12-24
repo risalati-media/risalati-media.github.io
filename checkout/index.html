@@ -25,14 +25,16 @@
     <div class="produk">
       <img src="../aset/ikon-192.png" alt="" width="56" height="56">
       <div><b id="judul-produk">Kalkulator Haid dan Nifas</b><small id="ket-produk">Aplikasi lengkap, sekali bayar</small></div>
-      <span class="harga" id="harga" data-harga="kode">Rp99.000</span>
-      <span id="hargaBuku" data-harga="buku" hidden>Rp40.000</span>
+      <div class="harga-kotak"><s id="coret" data-coret="kode">Rp149.000</s><span class="harga" id="harga" data-harga="kode">Rp99.000</span></div>
+      <span hidden><span id="hargaPaket" data-harga="paket">Rp129.000</span><s id="coretPaket" data-coret="paket">Rp179.000</s></span>
     </div>
     <ul class="isi-produk" id="isi-produk">
       <li>Semua fitur, tanpa langganan dan tanpa iklan</li>
       <li>Kode aktivasi langsung dikirim ke emailmu</li>
       <li>Gabung komunitas pengguna di WhatsApp</li>
     </ul>
+    <p class="catatan" data-perkenalan><b>Harga perkenalan untuk 100 pembeli pertama.</b> <span data-sisa></span> Setelah itu <span id="normal" data-normal="kode">Rp149.000</span>.</p>
+    <p class="catatan" id="tawaran">Ingin sekalian buku cetaknya? <a href="?paket=buku">Pilih Aplikasi + Buku</a>.</p>
   </section>
 
   <!-- 24 Des 2026 (keputusan penulis): data-otomatis="0" = hanya transfer manual yang tampil, selama Midtrans belum produksi.
@@ -74,8 +76,8 @@
     </section>
 
     <section class="kartu">
-      <div class="ringkas"><span>Total</span><b id="total" data-harga="kode">Rp99.000</b></div>
-      <button class="btn penuh bayar-tombol" id="kirim">Bayar sekarang</button>
+      <div class="ringkas"><span>Total</span><b><span id="total" data-harga="kode">Rp99.000</span><span id="plusOngkir" hidden> + ongkir</span></b></div>
+      <button class="btn beli penuh bayar-tombol" id="kirim">Bayar sekarang</button>
       <p class="salah" id="galat" role="alert"></p>
       <p class="catatan">Dengan membayar, kamu setuju datamu dipakai untuk memproses pesanan ini saja.</p>
     </section>
@@ -93,23 +95,32 @@
   'use strict';
   var T = window.Toko, $ = T.$;
   var form = $('form'), galat = $('galat');
-  // ?paket=buku dari aplikasi: pesan buku cetak (ongkir dihitung dulu lewat WhatsApp)
-  var paket = new URLSearchParams(location.search).get('paket') === 'buku' ? 'buku' : 'kode';
-  if (paket === 'buku') {
-    $('judul-produk').textContent = 'Buku Risalati fil Haidh wan Nifas';
-    $('ket-produk').textContent = 'Buku cetak, belum termasuk ongkir';
-    var hb = $('hargaBuku').textContent;
-    $('harga').textContent = hb;
-    $('isi-produk').replaceChildren(T.el('li', '', 'Karya penulis aplikasi ini'), T.el('li', '', 'Ongkir kami hitung lewat WhatsApp, lalu totalnya muncul di halaman pesanan'));
+  // 24 Des 2026 (permintaan penulis): buku saja tidak dijual lagi, diganti Aplikasi + Buku. Alamat ?paket=buku tetap
+  // dipakai (tautan di aplikasi yang sudah terpasang). Ongkir dihitung dulu lewat WhatsApp.
+  var cari = new URLSearchParams(location.search);
+  var paket = /^(buku|paket)$/.test(cari.get('paket') || '') ? 'paket' : 'kode';
+  var pindah = $('tawaran').querySelector('a'), dari = cari.get('dari');
+  if (paket === 'paket') {
+    $('judul-produk').textContent = 'Aplikasi + Buku Risalati fil Haidh wan Nifas';
+    $('ket-produk').textContent = 'Belum termasuk ongkir';
+    var hp = $('hargaPaket').textContent;
+    $('harga').textContent = $('total').textContent = hp; $('coret').textContent = $('normal').textContent = $('coretPaket').textContent;
+    $('harga').dataset.harga = $('total').dataset.harga = $('coret').dataset.coret = $('normal').dataset.normal = 'paket';
+    $('isi-produk').replaceChildren(T.el('li', '', 'Aplikasi lengkap, sekali bayar, dengan kode aktivasi'), T.el('li', '', 'Buku cetak Risalati fil Haidh wan Nifas, dikirim ke alamatmu'), T.el('li', '', 'Ongkir kami hitung lewat WhatsApp, lalu totalnya muncul di halaman pesanan'));
     $('kolomAlamat').hidden = false; $('kartuMetode').hidden = true;
-    $('emailKet').textContent = '(boleh kosong)';
-    $('total').textContent = hb + ' + ongkir';
-    $('kirim').textContent = 'Pesan buku';
+    $('plusOngkir').hidden = false;
+    $('kirim').textContent = 'Pesan sekarang';
+    $('tawaran').replaceChildren('Cukup aplikasinya saja? ', pindah);
+    pindah.textContent = 'Pilih tanpa buku';
   }
+  pindah.href = '?' + (paket === 'kode' ? 'paket=buku' : 'paket=kode') + (dari ? '&dari=' + encodeURIComponent(dari) : '');
+
+  T.muatHarga();
 
   var PESAN = {
     nama: 'Isi namamu dulu.', wa: 'Nomor WhatsApp belum benar. Contoh: 0812 3456 7890.',
     email: 'Email belum benar. Contoh: nama@gmail.com.', alamat: 'Tulis alamat lengkapnya supaya buku sampai.',
+    harga: 'Kuota harga perkenalan baru saja habis. Harga di atas sudah diperbarui; tekan tombolnya lagi kalau setuju.',
     terlalu_sering: 'Terlalu banyak pesanan dari jaringan ini. Coba lagi satu jam lagi.',
   };
   var KOLOM = ['nama', 'wa', 'email', 'alamat'];
@@ -163,11 +174,12 @@
     e.preventDefault();
     var d = { paket: paket, sumber: new URLSearchParams(location.search).get('dari') || '' };
     ['nama', 'wa', 'email', 'alamat', 'situs'].forEach(function (k) { d[k] = form.elements[k].value.trim(); });
+    d.harga = Number($('harga').textContent.replace(/\D/g, ''));
     var wa = d.wa.replace(/\D/g, ''), emailSah = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email);
     if (d.nama.length < 2) return salah('nama');
     if (wa.length < 9 || wa.length > 15) return salah('wa');
-    if (paket === 'kode' ? !emailSah : d.email && !emailSah) return salah('email');
-    if (paket === 'buku' && d.alamat.length < 15) return salah('alamat');
+    if (!emailSah) return salah('email');
+    if (paket === 'paket' && d.alamat.length < 15) return salah('alamat');
     galat.textContent = ''; KOLOM.forEach(function (k) { tandai(k, ''); });
     var metode = paket === 'kode' ? form.elements.metode.value : 'manual';
     // data diubah setelah pesanan dibuat → buat pesanan baru
@@ -176,6 +188,7 @@
     sibuk(true, 'Memproses…');
     T.kirim('/v1/pesan', d).then(function (r) {
       sibuk(false);
+      if (r.alasan === 'harga') T.pasangHarga(r);
       if (!r.ok) return salah(r.alasan);
       pesanan = { nomor: r.pesanan.nomor, rahasia: r.rahasia, otomatis: !!r.pesanan.bayarOtomatis, sidik: sidik };
       // metode yang belum aktif di Midtrans: pilihan disembunyikan, pembeli diminta memilih lagi
