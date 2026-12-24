@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mengunduh · Kalkulator Haid dan Nifas</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#fbf5f1">
+<link rel="icon" href="../aset/ikon-192.png">
+<link rel="stylesheet" href="../aset/toko.css">
+<!-- 23 Des 2026: link sekali klik untuk email dan halaman /berhasil. Mencari berkas .apk di rilis terbaru GitHub lalu
+     langsung mengunduhnya, jadi link ini tidak perlu diganti setiap rilis baru. -->
+</head>
+<body>
+<header><div class="lebar">
+  <a class="merek" href="../"><img src="../aset/ikon-192.png" alt="" width="32" height="32"><span>Kalkulator Haid dan Nifas</span></a>
+</div></header>
+<main><div class="lebar">
+  <section class="kartu selamat">
+    <div class="putar" aria-hidden="true"></div>
+    <h1 id="judul">Mengunduh aplikasinya…</h1>
+    <p id="ket">Unduhan dimulai sebentar lagi. Setelah selesai, buka file yang terunduh, izinkan pemasangan, lalu ketuk Pasang.</p>
+    <div class="tombol"><a class="btn" id="ulang" href="https://github.com/risalati-media/kalkulator-haid-nifas/releases/latest">Unduhan belum mulai? Ketuk di sini</a></div>
+    <p class="catatan">Pakai iPhone? <a href="https://risalati-media.github.io/kalkulator-haid-nifas/">Buka versi iPhone di Safari</a>.</p>
+  </section>
+</div></main>
+
+<footer>
+  <img class="risalati" src="../aset/risalati-media.png" alt="Risalati Media" width="150" height="20">
+</footer>
+
+<script>
+(function () {
+  'use strict';
+  fetch('https://api.github.com/repos/risalati-media/kalkulator-haid-nifas/releases/latest')
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (d) {
+      var f = d && (d.assets || []).filter(function (a) { return /\.apk$/i.test(a.name); })[0];
+      if (!f || !/^https:\/\/github\.com\//.test(f.browser_download_url)) return;
+      document.getElementById('ulang').href = f.browser_download_url;
+      document.getElementById('ket').textContent = 'Versi ' + String(d.tag_name || '').replace(/^v/, '') + '. Setelah selesai, buka file yang terunduh, izinkan pemasangan, lalu ketuk Pasang.';
+      location.href = f.browser_download_url;
+    })
+    .catch(function () {});
+})();
+</script>
+</body>
+</html>
