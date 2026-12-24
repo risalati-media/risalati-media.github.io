@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pesananmu · Kalkulator Haid dan Nifas</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#fbf5f1">
+<link rel="icon" href="../aset/ikon-192.png">
+<link rel="stylesheet" href="../aset/toko.css">
+<!-- 23 Des 2026 (permintaan penulis): halaman sesudah checkout. Menunggu → (Midtrans/admin melunasi) → selamat, kode,
+     unduh APK sekali klik, komunitas WhatsApp, panduan. Pesanan dibaca dari HP ini (localStorage "pesanan"). -->
+</head>
+<body>
+<header><div class="lebar">
+  <a class="merek" href="../"><img src="../aset/ikon-192.png" alt="" width="32" height="32"><span>Kalkulator Haid dan Nifas</span></a>
+</div></header>
+
+<main><div class="lebar" id="isi" aria-live="polite">
+  <section class="kartu selamat"><div class="putar" aria-hidden="true"></div><p>Memuat pesananmu…</p></section>
+</div></main>
+
+<footer>
+  <img class="risalati" src="../aset/risalati-media.png" alt="Risalati Media" width="150" height="20">
+  <a href="../">Halaman depan</a> · <a href="../panduan.html">Panduan</a>
+</footer>
+
+<script src="../aset/toko.js"></script>
+<script>
+(function () {
+  'use strict';
+  var T = window.Toko, $ = T.$, el = T.el;
+  var isi = $('isi');
+  var manual = new URLSearchParams(location.search).get('cara') === 'manual';
+  var simpanan = T.ambil();
+
+  function kartu(kelas) { var k = el('section', 'kartu' + (kelas ? ' ' + kelas : '')); return k; }
+  function tautan(href, kelas, teks, baru) { var a = el('a', kelas, teks); a.href = href; if (baru) { a.target = '_blank'; a.rel = 'noopener'; } return a; }
+  function langkah(daftar) {
+    var ol = el('ol', 'langkah');
+    daftar.forEach(function (x) { var li = el('li'), d = el('div'); d.append(el('b', '', x[0])); if (x[1]) d.append(typeof x[1] === 'string' ? el('p', '', x[1]) : x[1]); li.append(d); ol.append(li); });
+    return ol;
+  }
+  var CENTANG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+
+  var tampilan = '';
+  function gambar(p) {
+    var sidik = JSON.stringify(p) + manual;
+    if (sidik === tampilan) return;
+    tampilan = sidik;
+    var bagian = [];
+    if (p.status === 'lunas' && p.kode) {
+      // ---- selamat
+      var a = kartu('selamat');
+      var c = el('div', 'centang'); c.innerHTML = CENTANG; // ikon tetap, bukan data server
+      a.append(c, el('h1', '', 'Selamat, pembayaranmu berhasil'),
+        el('p', '', 'Jazakillahu khairan. Kalkulator Haid dan Nifas sekarang milikmu.' + (p.email ? ' Kode aktivasinya juga sudah kami kirim ke ' + p.email + '.' : '')));
+      bagian.push(a);
+      // ---- kode
+      var k = kartu();
+      k.append(el('h2', '', 'Kode aktivasimu'), el('p', 'redup', 'Masukkan kode ini saat pertama kali membuka aplikasi.'));
+      var box = el('div', 'kodebox'); box.append(el('b', '', p.kode), T.tombolSalin(p.kode, 'Salin kode'));
+      k.append(box, el('p', 'catatan', 'Simpan kodenya baik-baik, misalnya dengan tangkapan layar. Nomor pesanan: ' + p.nomor + '.'));
+      bagian.push(k);
+      // ---- langkah
+      var l = kartu();
+      var unduh = el('div', 'tombol');
+      unduh.append(tautan(T.LINK_UNDUH, 'btn', 'Unduh untuk Android'), tautan(T.LINK_IPHONE, 'btn garis', 'Buka di iPhone (Safari)', true));
+      l.append(el('h2', '', 'Mulai pakai dalam 3 langkah'), langkah([
+        ['Unduh aplikasinya', unduh],
+        ['Pasang', 'Android: buka file yang terunduh, izinkan pemasangan dari sumber ini, lalu ketuk Pasang. iPhone: di Safari ketuk Bagikan, lalu Tambahkan ke Layar Utama.'],
+        ['Masukkan kode dan ketuk Aktifkan', 'Pastikan ada internet. Cukup sekali ini saja, sesudah itu aplikasi bisa dipakai tanpa internet.'],
+      ]));
+      bagian.push(l);
+      // ---- komunitas & panduan
+      if (p.komunitas || p.panduan) {
+        var m = kartu();
+        m.append(el('h2', '', 'Gabung komunitas pengguna'), el('p', 'redup', 'Di komunitas WhatsApp ada kabar pembaruan aplikasi, tips, dan tempat berdiskusi dengan sesama pengguna.'));
+        var t = el('div', 'tombol');
+        if (p.komunitas) t.append(tautan(p.komunitas, 'btn wa', 'Gabung komunitas WhatsApp', true));
+        if (p.panduan) t.append(tautan(p.panduan, 'btn garis', 'Panduan pemakaian', true));
+        m.append(t);
+        bagian.push(m);
+      }
+      if (p.paket !== 'kode') bagian.push(el('p', 'catatan', p.resi ? 'Buku sudah dikirim. Nomor resi: ' + p.resi : 'Buku segera kami kirim. Nomor resinya akan muncul di sini.'));
+    } else if (p.status === 'lunas') {
+      // buku saja
+      var b = kartu('selamat'); var cb = el('div', 'centang'); cb.innerHTML = CENTANG;
+      b.append(cb, el('h1', '', 'Pembayaran diterima'), el('p', '', p.resi ? 'Buku sudah dikirim. Nomor resi: ' + p.resi : 'Buku segera kami kirim. Nomor resinya akan muncul di sini.'));
+      bagian.push(b);
+    } else if (p.status === 'batal' || p.status === 'lewat') {
+      var x = kartu();
+      x.append(el('h1', '', p.status === 'batal' ? 'Pesanan dibatalkan' : 'Pesanan sudah lewat 7 hari'),
+        el('p', 'redup', p.status === 'batal' ? 'Pesanan ' + p.nomor + ' tidak dilanjutkan.' : 'Kalau sudah terlanjur membayar, kabari kami lewat WhatsApp. Kalau belum, silakan pesan lagi.'));
+      var tx = el('div', 'tombol'); tx.append(tautan(p.linkWa, 'btn wa', 'Hubungi lewat WhatsApp', true), tautan('../checkout/', 'btn garis', 'Pesan lagi'));
+      x.append(tx); bagian.push(x);
+    } else if (p.total === null) {
+      var o = kartu();
+      o.append(el('h1', '', 'Pesanan ' + p.nomor + ' tercatat'), el('p', 'redup', 'Kirim pesanannya lewat WhatsApp supaya kami hitung ongkirnya. Totalnya akan muncul di sini dan kami kabari di chat.'));
+      var to = el('div', 'tombol'); to.append(tautan(p.linkWa, 'btn wa', 'Kirim pesanan ke WhatsApp', true)); o.append(to);
+      bagian.push(o);
+    } else if (p.bayarOtomatis && !manual) {
+      var w = kartu('selamat');
+      w.append(el('div', 'putar'), el('h1', '', 'Menunggu pembayaran'),
+        el('p', '', 'Pesanan ' + p.nomor + ', total ' + T.rupiah(p.total) + '. Begitu pembayaranmu masuk, halaman ini otomatis menampilkan kode aktivasi dan link unduhnya.'));
+      var tb = el('button', 'btn penuh bayar-tombol', 'Bayar sekarang'); tb.type = 'button'; tb.id = 'tombolBayar';
+      tb.addEventListener('click', bukaBayar);
+      var gl = el('p', 'salah'); gl.id = 'galatBayar'; gl.setAttribute('role', 'alert');
+      var mn = el('button', 'tautan', 'Bayar dengan transfer manual'); mn.type = 'button';
+      mn.addEventListener('click', function () { manual = true; tampilan = ''; gambar(p); });
+      w.append(tb, gl, el('p', 'catatan', 'Sudah bayar lewat virtual account atau minimarket? Tunggu sebentar. Halaman ini boleh ditutup dan dibuka lagi nanti di HP ini.'), mn);
+      bagian.push(w);
+    } else {
+      var r = kartu();
+      r.append(el('h1', '', 'Transfer tepat ' + T.rupiah(p.total)), el('p', 'redup', 'Pesanan ' + p.nomor + '. Angka terakhirnya khusus untukmu, jadi jangan dibulatkan.'));
+      var bt = el('div', 'kodebox'); bt.append(el('b', '', T.rupiah(p.total)), T.tombolSalin(String(p.total))); r.append(bt);
+      if (p.caraBayar.length) {
+        var ul = el('ul', 'rek');
+        p.caraBayar.forEach(function (cb) { var li = el('li'), no = (cb.match(/\d[\d .-]{5,}\d/) || [''])[0].replace(/\D/g, ''); li.append(el('span', '', cb)); if (no) li.append(T.tombolSalin(no)); ul.append(li); });
+        r.append(ul);
+      }
+      var tr = el('div', 'tombol'); tr.append(tautan(p.linkWa, 'btn wa', p.caraBayar.length ? 'Sudah transfer, kirim bukti' : 'Minta nomor rekening lewat WhatsApp', true)); r.append(tr);
+      r.append(el('p', 'catatan', 'Setelah pembayaran kami cek, kode aktivasi dan link unduhnya muncul di halaman ini dan dikirim ke emailmu.'));
+      if (p.bayarOtomatis) { var ot = el('button', 'tautan', 'Bayar otomatis saja (QRIS, e-wallet, VA)'); ot.type = 'button'; ot.addEventListener('click', function () { manual = false; tampilan = ''; gambar(p); }); r.append(ot); }
+      bagian.push(r);
+    }
+    isi.replaceChildren.apply(isi, bagian);
+  }
+
+  function kosong(judul, teks) {
+    var k = kartu();
+    k.append(el('h1', '', judul), el('p', 'redup', teks));
+    var t = el('div', 'tombol'); t.append(tautan('../checkout/', 'btn', 'Dapatkan aplikasinya')); k.append(t);
+    isi.replaceChildren(k);
+  }
+
+  function bukaBayar() {
+    var tb = $('tombolBayar'), gl = $('galatBayar');
+    tb.disabled = true; tb.textContent = 'Membuka pembayaran…'; gl.textContent = '';
+    T.bayar(simpanan, null, {
+      selesai: function () { tb.disabled = false; tb.textContent = 'Bayar sekarang'; periksaCepat(); },
+      gagal: function (alasan) {
+        tb.disabled = false; tb.textContent = 'Bayar sekarang';
+        if (alasan === 'tidak_tersedia') { manual = true; tampilan = ''; return periksa(); }
+        if (alasan === 'status') return periksa();
+        gl.textContent = 'Halaman pembayaran belum bisa dibuka. Periksa internetmu lalu coba lagi, atau bayar dengan transfer manual.';
+      },
+    });
+  }
+
+  var cepatSampai = Date.now() + 180e3, tunggu = null;
+  function periksaCepat() { cepatSampai = Date.now() + 180e3; periksa(); }
+  function periksa() {
+    clearTimeout(tunggu);
+    if (!simpanan || document.hidden) return;
+    T.kirim('/v1/pesanan', { nomor: simpanan.nomor, rahasia: simpanan.rahasia }).then(function (r) {
+      if (r.ok) gambar(r.pesanan);
+      else if (r.alasan === 'tidak_dikenal') { T.simpan(null); return kosong('Pesanan tidak ditemukan', 'Pesanan yang tersimpan di HP ini sudah tidak ada. Silakan pesan lagi.'); }
+      if (!r.ok || r.pesanan.status === 'menunggu') tunggu = setTimeout(periksa, Date.now() < cepatSampai ? 5000 : 30000);
+    }).catch(function () { tunggu = setTimeout(periksa, 15000); });
+  }
+
+  if (!simpanan) kosong('Belum ada pesanan di HP ini', 'Pesananmu tersimpan di HP dan browser yang dipakai saat memesan. Sudah membayar? Kode aktivasinya juga ada di emailmu.');
+  else { document.addEventListener('visibilitychange', periksa); periksa(); }
+})();
+</script>
+</body>
+</html>
