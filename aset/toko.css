@@ -35,7 +35,7 @@ main { padding: 28px 0 64px; }
 .produk { display: grid; grid-template-columns: 56px 1fr auto; gap: 14px; align-items: center; }
 .produk img { width: 56px; height: 56px; border-radius: 14px; }
 .produk b { display: block; color: var(--anggur); line-height: 1.35; }
-.produk small { color: var(--teks2); font-size: .85rem; }
+.produk small { display: block; margin-top: 2px; color: var(--teks2); font-size: .85rem; line-height: 1.4; }
 .produk .harga { font-weight: 700; font-size: 1.15rem; color: var(--anggur); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .harga-kotak { text-align: right; line-height: 1.35; } .harga-kotak s { display: block; font-size: .85rem; color: var(--teks2); }
 .isi-produk { list-style: none; margin: 16px 0 0; padding: 14px 0 0; border-top: 1px solid var(--garis); display: grid; gap: 6px; font-size: .9rem; color: var(--teks2); }
@@ -75,6 +75,7 @@ legend { padding: 0; }
 .btn:disabled { opacity: .6; cursor: default; }
 .ringkas { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-top: 22px; padding-top: 16px; border-top: 1px dashed #dcc3cc; }
 .ringkas b { font-size: 1.4rem; color: var(--anggur); font-variant-numeric: tabular-nums; }
+.kartu > .ringkas:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
 .bayar-tombol { margin-top: 16px; }
 .catatan { font-size: .84rem; color: var(--teks2); margin-top: 12px; text-align: center; }
 .tautan { background: none; border: 0; padding: 12px 0; min-height: 44px; color: var(--haid); text-decoration: underline; cursor: pointer; }
@@ -103,3 +104,5 @@ footer { color: var(--teks2); font-size: .85rem; text-align: center; padding: 0 
 footer .risalati { display: block; width: 150px; height: auto; margin: 0 auto 8px; }
 footer a { color: var(--anggur); display: inline-block; padding: 10px 6px; }
 @media (max-width: 400px) { header .aman { display: none; } }
+.qris { display: block; width: 100%; max-width: 340px; height: auto; margin: 18px auto 14px; border-radius: 16px; border: 1px solid var(--garis); }
+.qris[hidden], .btn[hidden], ol.langkah[hidden] { display: none; }
