@@ -46,6 +46,7 @@
       <div class="isian"><label for="nama">Nama</label><input id="nama" name="nama" autocomplete="name" maxlength="80" aria-describedby="salah-nama"><p class="salah" id="salah-nama" hidden></p></div>
       <div class="isian"><label for="wa">Nomor WhatsApp</label><input id="wa" name="wa" type="tel" inputmode="tel" autocomplete="tel" placeholder="08…" maxlength="20" aria-describedby="salah-wa"><p class="salah" id="salah-wa" hidden></p></div>
       <div class="isian"><label for="email">Email <span id="emailKet">(sebaiknya Gmail yang dipakai di HP-mu)</span></label><input id="email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="120" placeholder="nama@gmail.com" aria-describedby="salah-email"><p class="salah" id="salah-email" hidden></p></div>
+      <div class="isian"><label for="affiliate">Kode affiliate <span>(kalau ada yang merekomendasikan)</span></label><input id="affiliate" name="affiliate" autocomplete="off" maxlength="20" placeholder="Kosongkan bila tidak ada" aria-describedby="salah-affiliate"><p class="salah" id="salah-affiliate" hidden></p></div>
       <div class="isian" id="kolomAlamat" hidden><label for="alamat">Alamat lengkap pengiriman</label><textarea id="alamat" name="alamat" autocomplete="street-address" maxlength="500" placeholder="Jalan, RT/RW, desa, kecamatan, kabupaten, kode pos" aria-describedby="salah-alamat"></textarea><p class="salah" id="salah-alamat" hidden></p></div>
       <div class="umpan" aria-hidden="true"><label>Situs <input name="situs" tabindex="-1" autocomplete="off"></label></div>
     </section>
@@ -113,7 +114,10 @@
     $('tawaran').replaceChildren('Cukup aplikasinya saja? ', pindah);
     pindah.textContent = 'Pilih tanpa buku';
   }
-  pindah.href = '?' + (paket === 'kode' ? 'paket=buku' : 'paket=kode') + (dari ? '&dari=' + encodeURIComponent(dari) : '');
+  // 29 Des 2026: tautan affiliate ?ref=KODE mengisi kolom kode affiliate; pembeli tetap boleh mengubahnya
+  var ref = (cari.get('ref') || '').trim();
+  if (ref) form.elements.affiliate.value = ref.toUpperCase();
+  pindah.href = '?' + (paket === 'kode' ? 'paket=buku' : 'paket=kode') + (dari ? '&dari=' + encodeURIComponent(dari) : '') + (ref ? '&ref=' + encodeURIComponent(ref) : '');
 
   T.muatHarga();
 
@@ -122,6 +126,7 @@
     email: 'Email belum benar. Contoh: nama@gmail.com.', alamat: 'Tulis alamat lengkapnya supaya buku sampai.',
     harga: 'Kuota harga perkenalan baru saja habis. Harga di atas sudah diperbarui; tekan tombolnya lagi kalau setuju.',
     terlalu_sering: 'Terlalu banyak pesanan dari jaringan ini. Coba lagi satu jam lagi.',
+    affiliate: 'Kode affiliate itu tidak dikenal. Periksa lagi, atau kosongkan kolomnya.',
   };
   var KOLOM = ['nama', 'wa', 'email', 'alamat'];
   function tandai(k, pesan) { var s = $('salah-' + k); s.textContent = pesan || ''; s.hidden = !pesan; $(k).setAttribute('aria-invalid', !!pesan); }
@@ -173,7 +178,7 @@
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     var d = { paket: paket, sumber: new URLSearchParams(location.search).get('dari') || '' };
-    ['nama', 'wa', 'email', 'alamat', 'situs'].forEach(function (k) { d[k] = form.elements[k].value.trim(); });
+    ['nama', 'wa', 'email', 'alamat', 'affiliate', 'situs'].forEach(function (k) { d[k] = form.elements[k].value.trim(); });
     d.harga = Number($('harga').textContent.replace(/\D/g, ''));
     var wa = d.wa.replace(/\D/g, ''), emailSah = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email);
     if (d.nama.length < 2) return salah('nama');
@@ -183,7 +188,7 @@
     galat.textContent = ''; KOLOM.forEach(function (k) { tandai(k, ''); });
     var metode = paket === 'kode' ? form.elements.metode.value : 'manual';
     // data diubah setelah pesanan dibuat → buat pesanan baru
-    var sidik = JSON.stringify([d.nama, wa, d.email, d.alamat]);
+    var sidik = JSON.stringify([d.nama, wa, d.email, d.alamat, d.affiliate]);
     if (pesanan && pesanan.sidik === sidik) return bayar(metode);
     sibuk(true, 'Memproses…');
     T.kirim('/v1/pesan', d).then(function (r) {
