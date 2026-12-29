@@ -4,13 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jadi affiliate Kalkulator Haid dan Nifas</title>
-<meta name="description" content="Rekomendasikan Kalkulator Haid dan Nifas dan dapatkan komisi 25% dari setiap aplikasi yang terjual lewat kodemu.">
+<meta name="description" content="Rekomendasikan Kalkulator Haid dan Nifas dan dapatkan komisi 25% dari setiap aplikasi yang terjual lewat kodemu. Baca aturannya dulu sebelum daftar.">
 <meta name="theme-color" content="#fbf5f1">
 <link rel="icon" href="../aset/ikon-192.png?v=2">
 <link rel="preload" href="../aset/poppins-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
-<!-- Halaman untuk calon affiliate. Dibuat 29 Des 2026, BELUM diterbitkan.
-     Angka komisi di sini harus sama dengan sistem (wrangler.toml + admin) sebelum terbit.
-     Pendaftaran tidak menyimpan data di server: tombol membuka WhatsApp penulis dengan pesan siap kirim. -->
+<!-- Halaman untuk calon affiliate. Alur: baca aturan → daftar lewat WhatsApp → kami buat kode → jalan → komisi dibayar.
+     Pendaftaran tidak menyimpan data di server: tombol membuka WhatsApp kami dengan pesan siap kirim.
+     Angka komisi di sini harus sama dengan sistem (wrangler.toml + admin). Nomor WhatsApp diisi di script di bawah. -->
 <style>
 @font-face { font-family: Poppins; font-weight: 400; font-display: swap; src: url(../aset/poppins-latin-400-normal.woff2) format('woff2'); }
 @font-face { font-family: Poppins; font-weight: 600; font-display: swap; src: url(../aset/poppins-latin-600-normal.woff2) format('woff2'); }
@@ -66,9 +66,14 @@ header a.kembali { margin-left: auto; color: var(--teks2); text-decoration: none
 .langkah li { counter-increment: n; background: var(--putih); border-radius: 24px; padding: 24px 26px; box-shadow: 0 18px 40px -30px rgba(71, 20, 46, .35); }
 .langkah li::before { content: '0' counter(n); display: block; font-family: var(--serif); font-size: 2rem; font-weight: 700; color: var(--mawar); margin-bottom: 8px; line-height: 1; }
 .langkah p { margin-top: 6px; color: var(--teks2); font-size: .95rem; }
+.langkah .tahap { display: inline-block; margin-top: 10px; font-size: .8rem; font-weight: 600; color: var(--hijau); }
 
 .aturan { margin-top: 24px; padding-left: 22px; color: var(--teks2); display: grid; gap: 10px; }
 .aturan li::marker { color: var(--haid); }
+
+.tanya { margin-top: 28px; display: grid; gap: 14px; }
+.tanya div { background: var(--putih); border-radius: 24px; padding: 22px 24px; }
+.tanya p { margin-top: 6px; color: var(--teks2); font-size: .95rem; }
 
 .daftar { background: var(--anggur); color: #ecd3dc; border-radius: 28px; padding: clamp(26px, 4vw, 40px); }
 .daftar h2 { color: #fff; }
@@ -77,8 +82,11 @@ header a.kembali { margin-left: auto; color: var(--teks2); text-decoration: none
 .daftar label { display: grid; gap: 6px; margin-top: 18px; font-size: .92rem; color: #fff; }
 .daftar input { font: inherit; padding: 14px 16px; border-radius: 14px; border: 1px solid rgba(255, 255, 255, .25); background: rgba(255, 255, 255, .08); color: #fff; }
 .daftar input::placeholder { color: #c9a3b2; }
+.setuju { display: flex; gap: 12px; align-items: flex-start; margin-top: 20px; font-size: .92rem; color: #fff; line-height: 1.5; }
+.setuju input { width: 22px; height: 22px; margin-top: 2px; flex: none; accent-color: #f2b8c6; }
 .daftar .btn { margin-top: 24px; width: 100%; background: #fff; color: var(--anggur); box-shadow: none; }
 .daftar .btn:hover { background: #f4d9e0; }
+.daftar .btn:disabled { opacity: .5; cursor: not-allowed; }
 .daftar .kecil { font-size: .85rem; color: #d7aebd; margin-top: 14px; }
 .salah { color: #ffd2dc; font-size: .88rem; margin-top: 6px; min-height: 1.4em; }
 
@@ -101,12 +109,27 @@ footer p + p { margin-top: 8px; }
   <h1>Bantu orang <em>menemukan</em> aplikasi yang membantu ibadah mereka</h1>
   <p class="lead">Kalau kamu sering ditanya soal haid dan nifas, rekomendasikan Kalkulator Haid dan Nifas. Setiap aplikasi yang terjual lewat kodemu, kamu dapat komisi 25%.</p>
   <div class="tombol">
-    <a class="btn" href="#daftar">Daftar jadi affiliate</a>
-    <a class="btn garis" href="#hitungan">Lihat hitungannya</a>
+    <a class="btn" href="#alur">Lihat alurnya</a>
+    <a class="btn garis" href="#daftar">Langsung daftar</a>
   </div>
 </div></section>
 
-<section class="band" id="hitungan"><div class="lebar">
+<section class="band" id="alur" style="padding-top:0"><div class="lebar">
+  <p class="alis">Dari daftar sampai komisi</p>
+  <h2>Tujuh langkah, <em>dari awal sampai dibayar</em></h2>
+  <p class="redup">Ini alur lengkapnya, supaya kamu tahu apa yang terjadi di setiap tahap sebelum mendaftar.</p>
+  <ol class="langkah">
+    <li><h3>Baca aturan dan komisi</h3><p>Komisi, syarat pembayaran, dan aturan affiliate ada di halaman ini. Baca dulu sebelum mendaftar.</p><span class="tahap">Sekarang</span></li>
+    <li><h3>Kirim pendaftaran lewat WhatsApp</h3><p>Isi nama dan nomor WhatsApp di bagian Daftar, centang persetujuan, lalu kirim. Tombol membuka WhatsApp kami dengan pesan yang sudah terisi. Kamu tinggal menekan kirim.</p></li>
+    <li><h3>Kami memeriksa pendaftaranmu</h3><p>Kami membalas lewat WhatsApp. Kalau data sudah sesuai, kami buatkan kode affiliate pribadimu.</p></li>
+    <li><h3>Kamu menerima kode dan link</h3><p>Kode dan link khususmu dikirim lewat WhatsApp, bersama bahan promosi dari kami. Pembeli yang lewat link itu tidak perlu mengetik kode apa pun.</p></li>
+    <li><h3>Bagikan dengan caramu</h3><p>Pakai bahan promosi dari kami dan ganti kodenya di link. Caption boleh kamu tulis dengan kata-kata sendiri, selama jujur dan sesuai aturan di bawah.</p></li>
+    <li><h3>Komisi tercatat dan menunggu 7 hari</h3><p>Setiap pesanan yang lunas lewat kodemu tercatat sebagai komisi. Komisi cair setelah pesanan itu sudah 7 hari, sebagai penjaga kalau ada pengembalian dana.</p></li>
+    <li><h3>Komisi dibayar tanggal 1–3</h3><p>Setiap bulan, komisi yang sudah cair kami transfer ke rekeningmu. Minimal Rp50.000; kalau belum cukup, sisanya terbawa ke bulan berikutnya. Kami kirim bukti transfer lewat WhatsApp.</p></li>
+  </ol>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="lebar">
   <p class="alis">Hitungannya</p>
   <h2>Komisi <em>25%</em> dari harga aplikasi</h2>
   <p class="redup">Komisi dihitung dari harga aplikasi, tanpa biaya lain. Contohnya:</p>
@@ -122,17 +145,6 @@ footer p + p { margin-top: 8px; }
 </div></section>
 
 <section class="band" style="padding-top:0"><div class="lebar">
-  <p class="alis">Cara kerjanya</p>
-  <h2>Empat langkah <em>sederhana</em></h2>
-  <ol class="langkah">
-    <li><h3>Daftar</h3><p>Isi nama dan nomor WhatsApp di bawah. Kami akan membalas lewat WhatsApp.</p></li>
-    <li><h3>Dapat kode dan link</h3><p>Kamu menerima kode affiliate pribadi dan link khusus. Pembeli yang lewat link itu tidak perlu mengetik apa pun.</p></li>
-    <li><h3>Bagikan</h3><p>Pakai bahan promosi dari kami, lalu ganti kodenya di link. Caption boleh kamu tulis dengan kata-kata sendiri, selama jujur dan sesuai aturan.</p></li>
-    <li><h3>Komisi dihitung</h3><p>Komisi tercatat setelah pesanan lunas dan sudah lewat 7 hari. Setelah itu masuk jadwal pembayaran.</p></li>
-  </ol>
-</div></section>
-
-<section class="band" style="padding-top:0"><div class="lebar">
   <p class="alis">Aturan</p>
   <h2>Yang <em>perlu</em> kamu ikuti</h2>
   <ul class="aturan">
@@ -144,10 +156,19 @@ footer p + p { margin-top: 8px; }
 </div></section>
 
 <section class="band" style="padding-top:0"><div class="lebar">
+  <p class="alis">Pertanyaan umum</p>
+  <h2>Yang sering <em>ditanyakan</em></h2>
+  <div class="tanya">
+    <div><h3>Apakah data saya disimpan di server?</h3><p>Tidak. Form ini hanya membuka WhatsApp dengan pesan yang sudah terisi. Kami hanya menyimpan nama dan nomormu di tahap pembuatan kode, setelah kami setujui.</p></div>
+    <div><h3>Apakah saya harus membeli buku dulu?</h3><p>Tidak. Kode affiliate bisa dipakai untuk penjualan aplikasi saja. Komisi untuk aplikasi + buku dijelaskan saat kami mengirim kode.</p></div>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="lebar">
   <div class="daftar" id="daftar">
     <p class="alis" style="color:#f2b8c6">Daftar</p>
     <h2>Mulai <em>sekarang</em></h2>
-    <p>Isi dua kolom ini, lalu tombol di bawah membuka WhatsApp dengan pesan yang sudah terisi. Data kamu tidak disimpan di server; kirim pesannya sendiri untuk mendaftar.</p>
+    <p>Isi dua kolom, centang persetujuan, lalu tekan tombol. WhatsApp kami terbuka dengan pesan yang sudah terisi. Kirim pesannya untuk mendaftar.</p>
     <form id="formDaftar" novalidate>
       <label>Nama
         <input id="nama" name="nama" autocomplete="name" placeholder="Nama kamu" required>
@@ -157,9 +178,13 @@ footer p + p { margin-top: 8px; }
         <input id="wa" name="wa" inputmode="tel" autocomplete="tel" placeholder="08xxxxxxxxxx" required>
       </label>
       <p class="salah" id="salahWa" role="alert"></p>
+      <label class="setuju">
+        <input id="setuju" name="setuju" type="checkbox">
+        <span>Saya sudah membaca komisi, alur pembayaran, dan aturan affiliate di halaman ini.</span>
+      </label>
+      <p class="salah" id="salahSetuju" role="alert"></p>
       <button class="btn" type="submit">Kirim pendaftaran lewat WhatsApp</button>
     </form>
-    <p class="kecil">Dengan mendaftar, kamu setuju dengan aturan di atas.</p>
   </div>
 </div></section>
 </main>
@@ -172,20 +197,23 @@ footer p + p { margin-top: 8px; }
 <script>
 (function () {
   'use strict';
-  // Nomor WhatsApp penulis (format 62...). Diisi sebelum halaman ini terbit.
+  // Nomor WhatsApp kami (format 62...).
   var NO_WA_PENULIS = '6285156165863';
   var form = document.getElementById('formDaftar');
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     var nama = document.getElementById('nama').value.trim();
     var wa = document.getElementById('wa').value.replace(/[^0-9+]/g, '');
+    var setuju = document.getElementById('setuju').checked;
     var salahNama = document.getElementById('salahNama');
     var salahWa = document.getElementById('salahWa');
+    var salahSetuju = document.getElementById('salahSetuju');
     salahNama.textContent = nama.length < 2 ? 'Tulis nama kamu.' : '';
     salahWa.textContent = /^(\+?62|0)8\d{7,11}$/.test(wa) ? '' : 'Nomor WhatsApp belum benar.';
-    if (salahNama.textContent || salahWa.textContent) return;
+    salahSetuju.textContent = setuju ? '' : 'Centang persetujuan dulu sebelum mendaftar.';
+    if (salahNama.textContent || salahWa.textContent || salahSetuju.textContent) return;
     var pesan = 'Assalamu\'alaikum, saya ingin daftar jadi affiliate Kalkulator Haid dan Nifas.\n' +
-      'Nama: ' + nama + '\nWhatsApp: ' + wa;
+      'Nama: ' + nama + '\nWhatsApp: ' + wa + '\nSudah membaca komisi dan aturan: ya';
     window.open('https://wa.me/' + NO_WA_PENULIS + '?text=' + encodeURIComponent(pesan), '_blank', 'noopener');
   });
 })();
