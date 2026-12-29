@@ -6,14 +6,14 @@
 <title>Pesananmu · Kalkulator Haid dan Nifas</title>
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#fbf5f1">
-<link rel="icon" href="../aset/ikon-192.png">
+<link rel="icon" href="../aset/ikon-192.png?v=2">
 <link rel="stylesheet" href="../aset/toko.css">
 <!-- 23 Des 2026 (permintaan penulis): halaman sesudah checkout. Menunggu → (Midtrans/admin melunasi) → selamat, kode,
      unduh APK sekali klik, komunitas WhatsApp, panduan. Pesanan dibaca dari HP ini (localStorage "pesanan"). -->
 </head>
 <body>
 <header><div class="lebar">
-  <a class="merek" href="../"><img src="../aset/ikon-192.png" alt="" width="32" height="32"><span>Kalkulator Haid dan Nifas</span></a>
+  <a class="merek" href="../"><img src="../aset/ikon-192.png?v=2" alt="" width="32" height="32"><span>Kalkulator Haid dan Nifas</span></a>
 </div></header>
 
 <main><div class="lebar" id="isi" aria-live="polite">
@@ -66,9 +66,12 @@
       var l = kartu();
       var unduh = el('div', 'tombol');
       unduh.append(tautan(T.LINK_UNDUH, 'btn', 'Unduh untuk Android'), tautan(T.LINK_IPHONE, 'btn garis', 'Buka di iPhone (Safari)', true));
+      var pasang = el('div');
+      pasang.append(el('p', '', 'Android: buka file yang terunduh, izinkan pemasangan dari sumber ini, lalu ketuk Pasang.'),
+        el('p', '', 'iPhone: di Safari ketuk Bagikan, lalu Tambahkan ke Layar Utama. Buka dari ikonnya, baru isi kode.'));
       l.append(el('h2', '', 'Mulai pakai dalam 3 langkah'), langkah([
         ['Unduh aplikasinya', unduh],
-        ['Pasang', 'Android: buka file yang terunduh, izinkan pemasangan dari sumber ini, lalu ketuk Pasang. iPhone: di Safari ketuk Bagikan, lalu Tambahkan ke Layar Utama. Buka dari ikonnya, baru isi kode.'],
+        ['Pasang', pasang],
         ['Masukkan kode dan ketuk Aktifkan', 'Pastikan ada internet. Cukup sekali ini saja, sesudah itu aplikasi bisa dipakai tanpa internet.'],
       ]));
       bagian.push(l);
@@ -106,21 +109,27 @@
       var tb = el('button', 'btn penuh bayar-tombol', 'Bayar sekarang'); tb.type = 'button'; tb.id = 'tombolBayar';
       tb.addEventListener('click', bukaBayar);
       var gl = el('p', 'salah'); gl.id = 'galatBayar'; gl.setAttribute('role', 'alert');
-      var mn = el('button', 'tautan', 'Bayar dengan transfer manual'); mn.type = 'button';
+      var mn = el('button', 'tautan', 'Bayar manual lewat QRIS'); mn.type = 'button';
       mn.addEventListener('click', function () { manual = true; tampilan = ''; gambar(p); });
       w.append(tb, gl, el('p', 'catatan', 'Sudah bayar lewat virtual account atau minimarket? Tunggu sebentar. Halaman ini boleh ditutup dan dibuka lagi nanti di HP ini.'), mn);
       bagian.push(w);
     } else {
       var r = kartu();
-      r.append(el('h1', '', 'Transfer tepat ' + T.rupiah(p.total)), el('p', 'redup', 'Pesanan ' + p.nomor + '. Angka terakhirnya khusus untukmu, jadi jangan dibulatkan.'));
+      // 29 Des 2026 (keputusan penulis): bayar manual hanya lewat QRIS (aset/qris.png), QRIS GoPay Merchant. Nominal diketik pembeli.
+      r.append(el('h1', '', 'Bayar tepat ' + T.rupiah(p.total)), el('p', 'redup', 'Pesanan ' + p.nomor + '. Jangan dibulatkan, supaya pembayaranmu mudah kami kenali.'));
       var bt = el('div', 'kodebox'); bt.append(el('b', '', T.rupiah(p.total)), T.tombolSalin(String(p.total))); r.append(bt);
-      if (p.caraBayar.length) {
-        var ul = el('ul', 'rek');
-        p.caraBayar.forEach(function (cb) { var li = el('li'), no = (cb.match(/\d[\d .-]{5,}\d/) || [''])[0].replace(/\D/g, ''); li.append(el('span', '', cb)); if (no) li.append(T.tombolSalin(no)); ul.append(li); });
-        r.append(ul);
-      }
-      var tr = el('div', 'tombol'); tr.append(tautan(p.linkWa, 'btn wa', p.caraBayar.length ? 'Sudah transfer, kirim bukti' : 'Minta nomor rekening lewat WhatsApp', true)); r.append(tr);
-      r.append(el('p', 'catatan', 'Setelah pembayaran kami cek, kode aktivasi dan link unduhnya muncul di halaman ini dan dikirim ke emailmu.'));
+      var qr = el('img', 'qris'); qr.alt = 'Kode QRIS untuk membayar'; qr.src = '../aset/qris.png';
+      var sq = tautan('../aset/qris.png', 'btn garis penuh', 'Simpan gambar QRIS'); sq.download = 'QRIS Risalati Media.png';
+      var lq = langkah([
+        ['Simpan gambar QRIS di atas', 'Kalau membayar dari HP lain, langsung pindai saja.'],
+        ['Buka aplikasi bank atau e-wallet', 'Pilih bayar dengan QRIS, lalu ambil gambarnya dari galeri.'],
+        ['Ketik ' + T.rupiah(p.total) + ', lalu bayar', 'Pastikan nama penerimanya ABDUL BASITH, EDUKASI. Simpan bukti pembayarannya.'],
+      ]);
+      r.append(qr, sq, lq);
+      var tw = tautan(p.linkWa, 'btn wa', 'Sudah bayar, kirim bukti', true), tr = el('div', 'tombol'); tr.append(tw); r.append(tr);
+      // gambar gagal dimuat: jangan biarkan pembeli buntu
+      qr.onerror = function () { [qr, sq, lq].forEach(function (x) { x.hidden = true; }); r.insertBefore(el('p', 'salah', 'Gambar QRIS belum bisa ditampilkan. Muat ulang halaman ini, atau minta QRIS-nya lewat WhatsApp.'), tr); tw.textContent = 'Hubungi lewat WhatsApp'; };
+      r.append(el('p', 'catatan', 'Setelah pembayaran kami cek, kode aktivasi dan link unduhnya muncul di halaman ini dan dikirim ke emailmu. Halaman ini boleh ditutup dan dibuka lagi di HP ini.'));
       if (p.bayarOtomatis) { var ot = el('button', 'tautan', 'Bayar otomatis saja (QRIS, e-wallet, VA)'); ot.type = 'button'; ot.addEventListener('click', function () { manual = false; tampilan = ''; gambar(p); }); r.append(ot); }
       bagian.push(r);
     }
@@ -143,7 +152,7 @@
         tb.disabled = false; tb.textContent = 'Bayar sekarang';
         if (alasan === 'tidak_tersedia') { manual = true; tampilan = ''; return periksa(); }
         if (alasan === 'status') return periksa();
-        gl.textContent = 'Halaman pembayaran belum bisa dibuka. Periksa internetmu lalu coba lagi, atau bayar dengan transfer manual.';
+        gl.textContent = 'Halaman pembayaran belum bisa dibuka. Periksa internetmu lalu coba lagi, atau bayar manual lewat QRIS.';
       },
     });
   }
