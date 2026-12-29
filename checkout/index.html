@@ -3,37 +3,36 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Checkout · Kalkulator Haid dan Nifas</title>
-<meta name="description" content="Isi data dan pilih cara bayar. Kode aktivasi langsung dikirim ke emailmu.">
+<title>Pesan · Kalkulator Haid dan Nifas</title>
+<meta name="description" content="Isi data dan bayar. Kode aktivasi dikirim ke emailmu setelah pembayaran diterima.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#fbf5f1">
-<link rel="icon" href="../aset/ikon-192.png">
+<link rel="icon" href="../aset/ikon-192.png?v=2">
 <link rel="stylesheet" href="../aset/toko.css">
 <!-- 23 Des 2026 (permintaan penulis): halaman checkout terpisah dari halaman depan. Isi data → pilih metode → popup
      Midtrans langsung ke metode itu → /berhasil. Harga di data-harga HARUS sama dengan [vars] Server Aktivasi. -->
 </head>
 <body>
 <header><div class="lebar">
-  <a class="merek" href="../"><img src="../aset/ikon-192.png" alt="" width="32" height="32"><span>Kalkulator Haid dan Nifas</span></a>
-  <span class="aman"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Pembayaran aman</span>
+  <a class="merek" href="../"><img src="../aset/ikon-192.png?v=2" alt="" width="32" height="32"><span>Kalkulator Haid dan Nifas</span></a>
 </div></header>
 
 <main><div class="lebar">
-  <h1>Satu langkah lagi, <em>aplikasinya jadi milikmu</em></h1>
+  <h1>Lengkapi <em>pesananmu</em></h1>
 
   <section class="kartu" aria-labelledby="judul-produk">
     <div class="produk">
-      <img src="../aset/ikon-192.png" alt="" width="56" height="56">
-      <div><b id="judul-produk">Kalkulator Haid dan Nifas</b><small id="ket-produk">Aplikasi lengkap, sekali bayar</small></div>
+      <img src="../aset/ikon-192.png?v=2" alt="" width="56" height="56">
+      <div><b id="judul-produk">Kalkulator Haid dan Nifas</b><small id="ket-produk">Untuk Android dan iPhone</small></div>
       <div class="harga-kotak"><s id="coret" data-coret="kode">Rp149.000</s><span class="harga" id="harga" data-harga="kode">Rp99.000</span></div>
       <span hidden><span id="hargaPaket" data-harga="paket">Rp129.000</span><s id="coretPaket" data-coret="paket">Rp179.000</s></span>
     </div>
     <ul class="isi-produk" id="isi-produk">
-      <li>Semua fitur, tanpa langganan dan tanpa iklan</li>
-      <li>Kode aktivasi langsung dikirim ke emailmu</li>
-      <li>Gabung komunitas pengguna di WhatsApp</li>
+      <li>Semua fitur, sekali bayar, tanpa langganan dan tanpa iklan</li>
+      <li>Ganti HP tidak perlu beli lagi</li>
+      <li>Bisa bergabung ke komunitas pengguna di WhatsApp</li>
     </ul>
-    <p class="catatan" data-perkenalan><b>Harga perkenalan untuk 100 pembeli pertama.</b> <span data-sisa></span> Setelah itu <span id="normal" data-normal="kode">Rp149.000</span>.</p>
+    <p class="catatan" data-perkenalan><b>Harga perkenalan untuk 100 pembeli pertama.</b> <span data-sisa></span> Setelah itu harganya <span id="normal" data-normal="kode">Rp149.000</span>.</p>
     <p class="catatan" id="tawaran">Ingin sekalian buku cetaknya? <a href="?paket=buku">Pilih Aplikasi + Buku</a>.</p>
   </section>
 
@@ -42,13 +41,22 @@
   <form id="form" data-otomatis="0" novalidate>
     <section class="kartu" aria-labelledby="judul-data">
       <h2 id="judul-data">Data pembeli</h2>
-      <p class="redup">Kode aktivasi dikirim ke email ini.</p>
       <div class="isian"><label for="nama">Nama</label><input id="nama" name="nama" autocomplete="name" maxlength="80" aria-describedby="salah-nama"><p class="salah" id="salah-nama" hidden></p></div>
-      <div class="isian"><label for="wa">Nomor WhatsApp</label><input id="wa" name="wa" type="tel" inputmode="tel" autocomplete="tel" placeholder="08…" maxlength="20" aria-describedby="salah-wa"><p class="salah" id="salah-wa" hidden></p></div>
-      <div class="isian"><label for="email">Email <span id="emailKet">(sebaiknya Gmail yang dipakai di HP-mu)</span></label><input id="email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="120" placeholder="nama@gmail.com" aria-describedby="salah-email"><p class="salah" id="salah-email" hidden></p></div>
-      <div class="isian"><label for="affiliate">Kode affiliate <span>(kalau ada yang merekomendasikan)</span></label><input id="affiliate" name="affiliate" autocomplete="off" maxlength="20" placeholder="Kosongkan bila tidak ada" aria-describedby="salah-affiliate"><p class="salah" id="salah-affiliate" hidden></p></div>
+      <div class="isian"><label for="wa">Nomor WhatsApp</label><input id="wa" name="wa" type="tel" inputmode="tel" autocomplete="tel" placeholder="0812 3456 7890" maxlength="20" aria-describedby="bantu-wa salah-wa"><p class="bantu" id="bantu-wa">Untuk mengabari soal pesananmu.</p><p class="salah" id="salah-wa" hidden></p></div>
+      <div class="isian"><label for="email">Email</label><input id="email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="120" placeholder="nama@gmail.com" aria-describedby="bantu-email salah-email"><p class="bantu" id="bantu-email">Kode aktivasi dikirim ke sini. Sebaiknya pakai Gmail yang ada di HP-mu.</p><p class="salah" id="salah-email" hidden></p></div>
       <div class="isian" id="kolomAlamat" hidden><label for="alamat">Alamat lengkap pengiriman</label><textarea id="alamat" name="alamat" autocomplete="street-address" maxlength="500" placeholder="Jalan, RT/RW, desa, kecamatan, kabupaten, kode pos" aria-describedby="salah-alamat"></textarea><p class="salah" id="salah-alamat" hidden></p></div>
+      <div class="isian" id="kolomKode"><label for="affiliate">Kode rekomendasi <span>(tidak wajib)</span></label><input id="affiliate" name="affiliate" autocomplete="off" autocapitalize="characters" maxlength="20" aria-describedby="bantu-affiliate salah-affiliate"><p class="bantu" id="bantu-affiliate">Punya kode dari teman atau ustadzah? Tulis di sini. Harganya tetap sama.</p><p class="salah" id="salah-affiliate" hidden></p></div>
       <div class="umpan" aria-hidden="true"><label>Situs <input name="situs" tabindex="-1" autocomplete="off"></label></div>
+    </section>
+
+    <!-- 29 Des 2026: selama hanya ada transfer, tidak ada yang perlu dipilih; yang tampil langkah sesudah memesan. -->
+    <section class="kartu" id="kartuLangkah" aria-labelledby="judul-langkah" hidden>
+      <h2 id="judul-langkah">Setelah memesan</h2>
+      <ol class="langkah" id="langkah">
+        <li><div><b>Bayar dengan QRIS</b><p>Bisa dari aplikasi bank atau e-wallet apa saja. Kode QRIS dan totalnya muncul di halaman berikutnya. Totalnya kami kurangi sedikit, kurang dari Rp500, supaya pembayaranmu mudah dikenali.</p></div></li>
+        <li><div><b>Kirim bukti lewat WhatsApp</b><p>Tombolnya sudah disediakan di halaman yang sama.</p></div></li>
+        <li><div><b>Terima kode aktivasi</b><p>Setelah pembayaran kami cek, kode dan link unduhnya dikirim ke emailmu.</p></div></li>
+      </ol>
     </section>
 
     <section class="kartu" id="kartuMetode" aria-labelledby="judul-metode">
@@ -71,16 +79,16 @@
           <label class="pilih"><input type="radio" name="metode" value="alfamart"><span class="lencana" style="background:#d71920">Alfamart</span><span><b>Alfamart</b><small>Bayar di kasir dengan kode pembayaran</small></span></label>
           <label class="pilih"><input type="radio" name="metode" value="indomaret"><span class="lencana" style="background:#0a4ea2">Indomaret</span><span><b>Indomaret</b><small>Bayar di kasir dengan kode pembayaran</small></span></label>
           <p class="kelompok">Lainnya</p>
-          <label class="pilih"><input type="radio" name="metode" value="manual"><span class="lencana" style="background:#7a5108">Manual</span><span><b>Transfer manual</b><small>Kami periksa dulu, jadi kode datang lebih lama</small></span></label>
+          <label class="pilih"><input type="radio" name="metode" value="manual"><span class="lencana" style="background:#7a5108">Manual</span><span><b>Transfer manual</b><small>Kode dikirim setelah pembayaran kami cek</small></span></label>
         </div>
       </fieldset>
     </section>
 
     <section class="kartu">
       <div class="ringkas"><span>Total</span><b><span id="total" data-harga="kode">Rp99.000</span><span id="plusOngkir" hidden> + ongkir</span></b></div>
-      <button class="btn beli penuh bayar-tombol" id="kirim">Bayar sekarang</button>
+      <button class="btn beli penuh bayar-tombol" id="kirim">Pesan sekarang</button>
       <p class="salah" id="galat" role="alert"></p>
-      <p class="catatan">Dengan membayar, kamu setuju datamu dipakai untuk memproses pesanan ini saja.</p>
+      <p class="catatan">Datamu hanya kami pakai untuk memproses pesanan ini.</p>
     </section>
   </form>
 </div></main>
@@ -104,19 +112,24 @@
   if (paket === 'paket') {
     $('judul-produk').textContent = 'Aplikasi + Buku Risalati fil Haidh wan Nifas';
     $('ket-produk').textContent = 'Belum termasuk ongkir';
+    var l = $('langkah').querySelectorAll('li'), isiLangkah = [
+      ['Kirim pesanan lewat WhatsApp', 'Tombolnya ada di halaman berikutnya. Kami hitung ongkirnya, lalu mengabarimu totalnya.'],
+      ['Bayar dengan QRIS dan kirim buktinya', 'Bayar sesuai total yang kami kabarkan, lalu kirim buktinya di chat yang sama.'],
+      ['Terima kode dan bukunya', 'Setelah pembayaran kami cek, kode aktivasi dikirim ke emailmu dan bukunya ke alamatmu.'],
+    ];
+    isiLangkah.forEach(function (x, i) { l[i].querySelector('b').textContent = x[0]; l[i].querySelector('p').textContent = x[1]; });
     var hp = $('hargaPaket').textContent;
     $('harga').textContent = $('total').textContent = hp; $('coret').textContent = $('normal').textContent = $('coretPaket').textContent;
     $('harga').dataset.harga = $('total').dataset.harga = $('coret').dataset.coret = $('normal').dataset.normal = 'paket';
-    $('isi-produk').replaceChildren(T.el('li', '', 'Aplikasi lengkap, sekali bayar, dengan kode aktivasi'), T.el('li', '', 'Buku cetak Risalati fil Haidh wan Nifas, dikirim ke alamatmu'), T.el('li', '', 'Ongkir kami hitung lewat WhatsApp, lalu totalnya muncul di halaman pesanan'));
+    $('isi-produk').replaceChildren(T.el('li', '', 'Aplikasi lengkap untuk Android dan iPhone, sekali bayar'), T.el('li', '', 'Buku cetaknya dikirim ke alamatmu'), T.el('li', '', 'Bisa bergabung ke komunitas pengguna di WhatsApp'));
     $('kolomAlamat').hidden = false; $('kartuMetode').hidden = true;
     $('plusOngkir').hidden = false;
-    $('kirim').textContent = 'Pesan sekarang';
     $('tawaran').replaceChildren('Cukup aplikasinya saja? ', pindah);
     pindah.textContent = 'Pilih tanpa buku';
   }
-  // 29 Des 2026: tautan affiliate ?ref=KODE mengisi kolom kode affiliate; pembeli tetap boleh mengubahnya
+  // 29 Des 2026: tautan affiliate ?ref=KODE mengisi kolom kode, dan kolomnya disembunyikan (permintaan penulis). Tampil lagi hanya bila kodenya ditolak server
   var ref = (cari.get('ref') || '').trim();
-  if (ref) form.elements.affiliate.value = ref.toUpperCase();
+  if (ref) { form.elements.affiliate.value = ref.toUpperCase(); $('kolomKode').hidden = true; }
   pindah.href = '?' + (paket === 'kode' ? 'paket=buku' : 'paket=kode') + (dari ? '&dari=' + encodeURIComponent(dari) : '') + (ref ? '&ref=' + encodeURIComponent(ref) : '');
 
   T.muatHarga();
@@ -126,18 +139,24 @@
     email: 'Email belum benar. Contoh: nama@gmail.com.', alamat: 'Tulis alamat lengkapnya supaya buku sampai.',
     harga: 'Kuota harga perkenalan baru saja habis. Harga di atas sudah diperbarui; tekan tombolnya lagi kalau setuju.',
     terlalu_sering: 'Terlalu banyak pesanan dari jaringan ini. Coba lagi satu jam lagi.',
-    affiliate: 'Kode affiliate itu tidak dikenal. Periksa lagi, atau kosongkan kolomnya.',
+    affiliate: 'Kode ini tidak dikenal. Periksa lagi, atau kosongkan saja.',
+    belum_siap: 'Pemesanan sedang ditutup sementara. Coba lagi nanti.',
   };
-  var KOLOM = ['nama', 'wa', 'email', 'alamat'];
+  var KOLOM = ['nama', 'wa', 'email', 'alamat', 'affiliate'];
   function tandai(k, pesan) { var s = $('salah-' + k); s.textContent = pesan || ''; s.hidden = !pesan; $(k).setAttribute('aria-invalid', !!pesan); }
   function salah(alasan) {
     var kolom = KOLOM.indexOf(alasan) >= 0;
+    if (alasan === 'affiliate' && $('kolomKode').hidden) { $('kolomKode').hidden = false; PESAN.affiliate = 'Kode dari link yang kamu buka sudah tidak berlaku. Kosongkan saja, lalu pesan lagi.'; }
     KOLOM.forEach(function (k) { tandai(k, k === alasan ? PESAN[k] : ''); });
     galat.textContent = kolom ? '' : PESAN[alasan] || 'Pesanan belum terkirim. Periksa internetmu, lalu coba lagi.';
     if (kolom) $(alasan).focus();
   }
   form.addEventListener('input', function (e) { if (KOLOM.indexOf(e.target.name) >= 0 && e.target.getAttribute('aria-invalid') === 'true') tandai(e.target.name, ''); });
 
+  // tanpa pembayaran otomatis belum ada yang dibayar di halaman ini, jadi tombolnya "Pesan sekarang"
+  var otomatis = paket === 'kode' && (form.dataset.otomatis === '1' || cari.has('midtrans'));
+  $('kartuMetode').hidden = !otomatis; $('kartuLangkah').hidden = otomatis;
+  $('kirim').textContent = otomatis ? 'Bayar sekarang' : 'Pesan sekarang';
   var tombol = $('kirim'), labelTombol = tombol.textContent;
   function sibuk(ya, teks) { tombol.disabled = ya; tombol.textContent = ya ? teks : labelTombol; }
   function keBerhasil(manual) { location.href = '../berhasil/' + (manual ? '?cara=manual' : ''); }
@@ -155,7 +174,7 @@
       k.hidden = !ada;
     });
   }
-  if (form.dataset.otomatis !== '1' && !new URLSearchParams(location.search).has('midtrans')) {
+  if (!otomatis) {
     saringMetode([]);
     form.querySelectorAll('.kelompok').forEach(function (k) { k.hidden = true; });
     form.querySelector('input[value=manual]').checked = true;
